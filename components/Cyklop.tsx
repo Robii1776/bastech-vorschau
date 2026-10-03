@@ -138,7 +138,7 @@ export function ArchMatrix({ arches }: { arches: NonNullable<Family["arches"]> }
   const has = (w: number, h: number) => arches.available.some(([aw, ah]) => aw === w && ah === h);
   const isStd = (w: number, h: number) => arches.standard[0] === w && arches.standard[1] === h;
   return (
-    <div className="overflow-x-auto">
+    <div className="relative overflow-x-auto">
       <table className="w-full min-w-[420px] border-collapse text-[14px]">
         <caption className="sr-only">Lieferbare Bogengrössen, Breite mal Höhe in Millimetern</caption>
         <thead>

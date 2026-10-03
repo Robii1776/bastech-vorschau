@@ -192,7 +192,7 @@ export default async function FamilyPage({ params }: Params) {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.4fr_1fr]">
           <Reveal>
             <h2 className="text-2xl sm:text-3xl">{f.models.length === 1 ? "Modell" : "Modelle"}</h2>
-            <div className="mt-6 overflow-x-auto">
+            <div className="relative mt-6 overflow-x-auto">
               <table className="w-full min-w-[440px] border-collapse text-left text-[15px]">
                 <thead>
                   <tr className="border-b border-ink/20 text-[13px] text-ink-soft">
