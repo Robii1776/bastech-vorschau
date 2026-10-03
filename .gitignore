@@ -19,3 +19,7 @@ next-env.d.ts
 
 # impeccable review captures (lokal)
 /.impeccable/review/
+
+# Vercel-Vorschau (Kopie von out/ samt Projekt-Verknüpfung)
+/.vercel-deploy/
+.vercel

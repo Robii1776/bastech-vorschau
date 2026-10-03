@@ -9,7 +9,8 @@
     "build:live": "NEXT_PUBLIC_ALLOW_INDEXING=true next build && node scripts/images.mjs && node scripts/csp.mjs",
     "start": "next start",
     "lint": "next lint",
-    "deploy": "NEXT_PUBLIC_BASE_PATH=/bastech-vorschau next build && node scripts/images.mjs && node scripts/csp.mjs && touch out/.nojekyll && gh-pages -d out -t -m 'Deploy Vorschau'"
+    "deploy": "NEXT_PUBLIC_BASE_PATH=/bastech-vorschau next build && node scripts/images.mjs && node scripts/csp.mjs && touch out/.nojekyll && gh-pages -d out -t -m 'Deploy Vorschau'",
+    "deploy:vercel": "next build && node scripts/images.mjs && node scripts/csp.mjs && rm -rf .vercel-deploy/bastech-vorschau/* && mkdir -p .vercel-deploy/bastech-vorschau && cp -R out/. .vercel-deploy/bastech-vorschau/ && cp vercel.json .vercel-deploy/bastech-vorschau/ && cd .vercel-deploy/bastech-vorschau && npx --yes vercel@latest deploy --prod --yes"
   },
   "dependencies": {
     "motion": "^12.42.2",
