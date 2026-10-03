@@ -1,3 +1,45 @@
 {
-  "buildPath": "code"
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-radius",
+        "value": "2px",
+        "createdAt": "2026-10-03T21:29:42.972Z",
+        "reason": "DESIGN.md Components/Navigation: 2px-Unterstrich mit runden Enden ist dokumentierte Signatur (Nav-Underline), kein Flächenradius"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "5.5rem",
+        "createdAt": "2026-10-03T21:29:43.046Z",
+        "reason": "DESIGN.md Components/Kinetisches Textband: clamp 3–5.5rem ist dokumentierte Signatur des Umriss-Textbands"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "12px",
+        "createdAt": "2026-10-03T21:30:23.286Z",
+        "reason": "DESIGN.md Typography/Hierarchy dokumentiert Spannen: Body 15–17px, Label 12–14px; Frontmatter führt nur je einen Wert pro Rolle"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "14px",
+        "createdAt": "2026-10-03T21:30:23.355Z",
+        "reason": "DESIGN.md Typography/Hierarchy dokumentiert Spannen: Body 15–17px, Label 12–14px; Frontmatter führt nur je einen Wert pro Rolle"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "15px",
+        "createdAt": "2026-10-03T21:30:23.413Z",
+        "reason": "DESIGN.md Typography/Hierarchy dokumentiert Spannen: Body 15–17px, Label 12–14px; Frontmatter führt nur je einen Wert pro Rolle"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "17px",
+        "createdAt": "2026-10-03T21:30:23.473Z",
+        "reason": "DESIGN.md Typography/Hierarchy dokumentiert Spannen: Body 15–17px, Label 12–14px; Frontmatter führt nur je einen Wert pro Rolle"
+      }
+    ]
+  }
 }

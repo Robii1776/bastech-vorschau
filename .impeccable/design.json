@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-08-18T11:49:10.437570+00:00",
+  "generatedAt": "2026-10-03T22:47:05.260256+00:00",
   "title": "Design System: Bastech Betriebe AG",
   "extensions": {
     "colorMeta": {
@@ -153,20 +153,39 @@
           "oklch(85% 0.005 250)",
           "oklch(95% 0.005 250)"
         ]
+      },
+      "bühnenweiss": {
+        "role": "neutral",
+        "displayName": "Bühnenweiss",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(25% 0 0)",
+          "oklch(35% 0 0)",
+          "oklch(45% 0 0)",
+          "oklch(58% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(85% 0 0)",
+          "oklch(100% 0 0)"
+        ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Nur die Hero-Headline; zweiter Satzteil in Himmelblau."
+        "purpose": "Hero-Headline (max. 13ch, zweiter Satzteil Himmelblau); Katalog- und Detail-H1 im selben Stil kleiner."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Sektionstitel (h2), 18–24ch, balance."
+        "purpose": "Sektionstitel (h2) und Aufgaben-Verben der Sortiments-Kacheln, 16–24ch, balance."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Kartentitel, Leistungszeilen, h3, Personennamen."
+        "purpose": "Kartentitel (h3), Prozessschritte, Personennamen; Leitmaschine grösser."
+      },
+      "plate-title": {
+        "displayName": "Typenschild-Titel",
+        "purpose": "Modellname auf dem Typenschild, Bild-Index, Register-Einträge."
       },
       "body": {
         "displayName": "Body",
@@ -174,23 +193,38 @@
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Rollen, Kicker, Bildunterschriften, Chips, Button-Text."
+        "purpose": "Tabs, Kategorieleiste, Buttons, Rollen, Bezeichnungen."
       },
       "numeric": {
         "displayName": "Numeric",
-        "purpose": "Telefon, CHF, Baujahr, UID; tabellarisch und fett."
+        "purpose": "Typenschild-Werte, Telefon, mm, CHF; tabellarisch, mind. 600."
       }
     },
     "shadows": [
       {
         "name": "card-hover",
         "value": "0 8px 24px -12px rgba(20,40,70,0.25)",
-        "purpose": "Occasionskarten bei Hover."
+        "purpose": "Familienkarten und Sortiments-Kacheln bei Hover."
       },
       {
-        "name": "hero-image",
+        "name": "card-hover-on-brand",
+        "value": "0 8px 24px -12px rgba(5,15,35,0.6)",
+        "purpose": "Bild-Index-Karten auf Nachtblau bei Hover."
+      },
+      {
+        "name": "stage-in-field",
         "value": "0 32px 80px -32px rgba(5,15,35,0.8)",
-        "purpose": "Einmalig unter dem Duotone-Bild im Hero."
+        "purpose": "Einmalig unter der Hero-Bühne im Nachtblau-Feld."
+      },
+      {
+        "name": "machine-drop",
+        "value": "drop-shadow(0 22px 18px rgba(15,30,50,0.16))",
+        "purpose": "Freigestellte Produktfotos auf der Bühne (filter)."
+      },
+      {
+        "name": "tab-active",
+        "value": "0 1px 3px rgba(15,30,50,0.12)",
+        "purpose": "Gewählter Aufgaben-Tab."
       },
       {
         "name": "floating",
@@ -206,38 +240,48 @@
         "name": "header-scrolled",
         "value": "0 1px 8px rgba(15,30,50,0.06)",
         "purpose": "Fixer Header nach dem ersten Scroll."
-      },
-      {
-        "name": "image-info-card",
-        "value": "0 8px 24px -12px rgba(5,15,35,0.5)",
-        "purpose": "Weisse Info-Karte auf dem Hero-Bild."
       }
     ],
     "motion": [
       {
         "name": "ease-out-strong",
         "value": "cubic-bezier(0.23, 1, 0.32, 1)",
-        "purpose": "Standard für Enter, Hover, Press (160–220ms)."
+        "purpose": "Standard für Enter, Hover, Press, Bühnenwechsel."
       },
       {
         "name": "ease-in-out-strong",
         "value": "cubic-bezier(0.77, 0, 0.175, 1)",
-        "purpose": "Clip-Path-Bildreveal (800ms)."
+        "purpose": "Clip-Path-Bildreveal."
       },
       {
         "name": "reveal",
-        "value": "opacity 0→1, translateY 24px→0, 600ms ease-out-strong, once, margin -60px",
-        "purpose": "Scroll-Reveal; Server-HTML sichtbar, nur nach Hydration und in sichtbaren Tabs."
+        "value": "opacity 0→1, translateY 24px→0, animation-timeline: view(), range entry 0–60 %, Versatz 8 % je Stufe (max. 4)",
+        "purpose": "Scroll-Reveal rein in CSS, hinter @supports und prefers-reduced-motion; Ausgangszustand sichtbar."
       },
       {
-        "name": "stagger",
-        "value": "60ms zwischen Listenelementen, 500ms je Element",
-        "purpose": "Listen und Kartengrids."
+        "name": "reveal-clip",
+        "value": "clip-path inset(0 0 100% 0 round 8px)→inset(0 round 8px), range entry 0–70 %",
+        "purpose": "Bild-Reveal von unten."
       },
       {
-        "name": "marquee-logos",
-        "value": "translateX 0→-50%, 46s linear infinite, pausiert bei Hover",
-        "purpose": "Herstellerband."
+        "name": "stage-switch",
+        "value": "opacity, blur(10px)→none, scale(0.97)→1, 500ms ease-out-strong",
+        "purpose": "Maschinenwechsel im Hero; erst nach dem ersten Nutzerwechsel."
+      },
+      {
+        "name": "plate-swap",
+        "value": "opacity 0→1, translateY 4px→0, 380ms ease-out-strong",
+        "purpose": "Typenschild-Werte steigen mit dem Bühnenwechsel ein."
+      },
+      {
+        "name": "press",
+        "value": "scale(0.97), 160ms ease-out-strong; Farbe/Rahmen 200ms",
+        "purpose": ".pressable bei :active."
+      },
+      {
+        "name": "link-underline",
+        "value": "scaleX 0→1 von links, 220ms ease-out-strong",
+        "purpose": "Nav-Links, nur hover: hover und pointer: fine."
       },
       {
         "name": "marquee-kinetic",
@@ -245,9 +289,9 @@
         "purpose": "Umriss-Textband."
       },
       {
-        "name": "press",
-        "value": "scale(0.97), 160ms ease-out-strong",
-        "purpose": "Alle Buttons und Chips bei :active."
+        "name": "marquee-logos",
+        "value": "translateX 0→-50%, 46s linear infinite, pausiert bei Hover",
+        "purpose": "Herstellerband, nur auf Leistungen."
       }
     ],
     "breakpoints": [
@@ -290,9 +334,65 @@
       "name": "Ghost-Button",
       "kind": "button",
       "refersTo": "button-ghost",
-      "description": "Sekundäre Aktion mit Linie-Rahmen; Hover färbt Rahmen und Text Bastech-Blau.",
+      "description": "Sekundäre Aktion mit Linie-Rahmen, z. B. Telefon-Button der Detailseite; Hover färbt Rahmen und Text Bastech-Blau.",
       "html": "<button class=\"ds-btn-ghost\">Per WhatsApp schreiben</button>",
       "css": ".ds-btn-ghost { font-family: Archivo, system-ui, sans-serif; background: #ffffff; color: oklch(23% 0.025 255); font-size: 16px; font-weight: 600; padding: 16px 28px; border: 1px solid oklch(89% 0.008 250); border-radius: 6px; cursor: pointer; transition: border-color 200ms cubic-bezier(0.23, 1, 0.32, 1), color 200ms cubic-bezier(0.23, 1, 0.32, 1), transform 160ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn-ghost:hover { border-color: oklch(45% 0.088 253); color: oklch(45% 0.088 253); } .ds-btn-ghost:active { transform: scale(0.97); } .ds-btn-ghost:focus-visible { outline: 2px solid oklch(45% 0.088 253); outline-offset: 2px; }"
+    },
+    {
+      "name": "Aufgaben-Schalter",
+      "kind": "custom",
+      "refersTo": "task-tab",
+      "description": "Vier Tabs über der Hero-Bühne; aktiver Tab weiss mit Nachtblau und leichtem Schatten.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">Umreifen</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Wickeln</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Verschliessen</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Kleben</button></div>",
+      "css": ".ds-tabs { font-family: Archivo, system-ui, sans-serif; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; width: 480px; padding: 6px; background: oklch(96.2% 0.005 247); border-bottom: 1px solid oklch(89% 0.008 250); } .ds-tab { font-family: Archivo, system-ui, sans-serif; padding: 10px 4px; border: none; border-radius: 6px; background: transparent; color: oklch(42% 0.02 255); font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-tab:hover { color: oklch(23% 0.025 255); } .ds-tab[aria-selected=\"true\"] { background: #ffffff; color: oklch(29% 0.058 255); box-shadow: 0 1px 3px rgba(15,30,50,0.12); } .ds-tab:active { transform: scale(0.97); } .ds-tab:focus-visible { outline: 2px solid oklch(45% 0.088 253); outline-offset: 2px; }"
+    },
+    {
+      "name": "Prüfstand-Bühne",
+      "kind": "custom",
+      "refersTo": "stage",
+      "description": "Weisse Bühne mit Flächen-Boden ab 74 %; Maschine in Echtfarbe unten bündig mit weichem Drop-Shadow (hier als Platzhalterform).",
+      "html": "<div class=\"ds-stage\"><div class=\"ds-stage__machine\"></div></div>",
+      "css": ".ds-stage { position: relative; overflow: hidden; width: 360px; aspect-ratio: 4/3; border-radius: 8px; background: linear-gradient(to bottom, #ffffff 0%, #ffffff 74%, oklch(96.2% 0.005 247) 74%, oklch(96.2% 0.005 247) 100%); } .ds-stage__machine { position: absolute; left: 50%; bottom: 14%; width: 38%; height: 62%; transform: translateX(-50%); background: oklch(29% 0.058 255); border-radius: 4px 4px 2px 2px; filter: drop-shadow(0 22px 18px rgba(15,30,50,0.16)); }"
+    },
+    {
+      "name": "Typenschild",
+      "kind": "custom",
+      "refersTo": "typenschild",
+      "description": "Technische Datenplatte: Linienrahmen, Modellname, zweispaltige tabellarische Kennwerte, Fusszeile mit Preis auf Anfrage und Link.",
+      "html": "<div class=\"ds-plate\"><p class=\"ds-plate__title\">Ampag Bridge</p><p class=\"ds-plate__sub\">Hochleistungs-Umreifungsmaschine</p><dl class=\"ds-plate__dl\"><dt>Leistung</dt><dd>bis 75 Umreifungen/min</dd><dt>Bandspannung</dt><dd>0–450 N</dd></dl><div class=\"ds-plate__foot\"><span>Preis auf Anfrage</span><a href=\"#\">Zur Maschine <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/><polyline points=\"12 5 19 12 12 19\"/></svg></a></div></div>",
+      "css": ".ds-plate { font-family: Archivo, system-ui, sans-serif; width: 360px; background: #ffffff; color: oklch(23% 0.025 255); border: 1px solid oklch(89% 0.008 250); border-radius: 6px; padding: 20px 20px 16px; } .ds-plate__title { margin: 0; font-size: 17px; font-weight: 700; font-stretch: 112%; line-height: 1.25; } .ds-plate__sub { margin: 2px 0 0; font-size: 13px; color: oklch(42% 0.02 255); } .ds-plate__dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; margin: 12px 0 0; padding-top: 12px; border-top: 1px solid oklch(89% 0.008 250); } .ds-plate__dl dt { font-size: 13px; color: oklch(42% 0.02 255); } .ds-plate__dl dd { margin: 0; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-plate__foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 12px; padding-top: 12px; border-top: 1px solid oklch(89% 0.008 250); font-size: 13px; font-weight: 600; color: oklch(42% 0.02 255); } .ds-plate__foot a { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: oklch(45% 0.088 253); text-decoration: none; transition: color 200ms ease; } .ds-plate__foot a:hover { color: oklch(29% 0.058 255); } .ds-plate__foot a svg { transition: transform 200ms ease; } .ds-plate__foot a:hover svg { transform: translateX(2px); } .ds-plate__foot a:focus-visible { outline: 2px solid oklch(45% 0.088 253); outline-offset: 2px; }"
+    },
+    {
+      "name": "Familienkarte",
+      "kind": "card",
+      "refersTo": "product-card",
+      "description": "Katalogkarte: Bühne 4:3, Titel, Typ, Kurztext, kompaktes Typenschild; ganze Karte ist ein Link, Schatten nur bei Hover.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-stage ds-card__stage\"><div class=\"ds-stage__machine\"></div></div><div class=\"ds-card__body\"><h3 class=\"ds-card__title\">Ampag Basic</h3><p class=\"ds-card__type\">Halbautomatische Umreifungsmaschine</p><p class=\"ds-card__text\">Robuste Tischmaschine für PP-Band, schnell eingerichtet.</p><div class=\"ds-card__plate\"><dl><dt>Band</dt><dd>5 / 9 / 12 mm</dd><dt>Bogen</dt><dd>850 × 650 mm</dd></dl><div class=\"ds-card__foot\"><span>2 Modelle · Preis auf Anfrage</span><span class=\"ds-card__link\">Details <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/><polyline points=\"12 5 19 12 12 19\"/></svg></span></div></div></div></article>",
+      "css": ".ds-stage { position: relative; overflow: hidden; aspect-ratio: 4/3; background: linear-gradient(to bottom, #ffffff 0%, #ffffff 74%, oklch(96.2% 0.005 247) 74%, oklch(96.2% 0.005 247) 100%); } .ds-stage__machine { position: absolute; left: 50%; bottom: 14%; width: 38%; height: 62%; transform: translateX(-50%); background: oklch(29% 0.058 255); border-radius: 4px 4px 2px 2px; filter: drop-shadow(0 22px 18px rgba(15,30,50,0.16)); } .ds-card { font-family: Archivo, system-ui, sans-serif; width: 340px; display: flex; flex-direction: column; overflow: hidden; background: #ffffff; color: oklch(23% 0.025 255); border: 1px solid oklch(89% 0.008 250); border-radius: 8px; cursor: pointer; transition: border-color 300ms ease, box-shadow 300ms ease; } .ds-card:hover { border-color: oklch(45% 0.088 253 / 0.4); box-shadow: 0 8px 24px -12px rgba(20,40,70,0.25); } .ds-card__body { padding: 20px; } .ds-card__title { margin: 0; font-size: 20px; font-weight: 700; font-stretch: 112%; letter-spacing: -0.005em; } .ds-card__type { margin: 2px 0 0; font-size: 14px; color: oklch(42% 0.02 255); } .ds-card__text { margin: 12px 0 0; font-size: 15px; line-height: 1.65; color: oklch(42% 0.02 255); } .ds-card__plate { margin-top: 20px; padding: 12px 16px; border: 1px solid oklch(89% 0.008 250); border-radius: 6px; } .ds-card__plate dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; } .ds-card__plate dt { font-size: 13px; color: oklch(42% 0.02 255); } .ds-card__plate dd { margin: 0; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-card__foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 12px; padding-top: 12px; border-top: 1px solid oklch(89% 0.008 250); font-size: 13px; color: oklch(42% 0.02 255); } .ds-card__link { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: oklch(45% 0.088 253); } .ds-card__link svg { transition: transform 200ms ease; } .ds-card:hover .ds-card__link svg { transform: translateX(2px); }"
+    },
+    {
+      "name": "Modell-Tags",
+      "kind": "chip",
+      "refersTo": "model-tag",
+      "description": "Linie-gerahmte, tabellarische Modellnamen auf Fläche in den Sortiments-Kacheln.",
+      "html": "<ul class=\"ds-tags\"><li>Basic</li><li>Bridge</li><li>CT 403</li><li>OR-T 260</li></ul>",
+      "css": ".ds-tags { font-family: Archivo, system-ui, sans-serif; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; } .ds-tags li { padding: 2px 8px; background: oklch(96.2% 0.005 247); color: oklch(23% 0.025 255); border: 1px solid oklch(89% 0.008 250); border-radius: 4px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Kategorieleiste",
+      "kind": "nav",
+      "refersTo": "category-nav-link",
+      "description": "Klebende Scrollspy-Leiste im Katalog; aktiver Eintrag in Blauton.",
+      "html": "<nav class=\"ds-catnav\" aria-label=\"Kategorien\"><a href=\"#\" aria-current=\"true\">Umreifung</a><a href=\"#\">Palettenwickler</a><a href=\"#\">Kartonverschliesser</a><a href=\"#\">Klebebandspender</a></nav>",
+      "css": ".ds-catnav { font-family: Archivo, system-ui, sans-serif; display: flex; gap: 4px; padding: 8px 20px; background: oklch(98.6% 0.002 247); border-bottom: 1px solid oklch(89% 0.008 250); } .ds-catnav a { padding: 8px 14px; border-radius: 6px; font-size: 14px; font-weight: 600; color: oklch(42% 0.02 255); text-decoration: none; transition: color 200ms ease, background-color 200ms ease; } .ds-catnav a:hover { color: oklch(23% 0.025 255); } .ds-catnav a[aria-current=\"true\"] { background: oklch(93.5% 0.018 250); color: oklch(29% 0.058 255); } .ds-catnav a:focus-visible { outline: 2px solid oklch(45% 0.088 253); outline-offset: 2px; }"
+    },
+    {
+      "name": "Navigation (Desktop)",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Papier-Header mit Links; aktiver Link Bastech-Blau mit Unterstrich, inaktive mit wachsendem Unterstrich bei Hover.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav__link ds-nav__link--active\" href=\"#\">Verpackungsmaschinen</a><a class=\"ds-nav__link\" href=\"#\">Service</a><a class=\"ds-nav__link\" href=\"#\">Über uns</a><a class=\"ds-nav__link\" href=\"#\">Kontakt</a></nav>",
+      "css": ".ds-nav { font-family: Archivo, system-ui, sans-serif; display: flex; gap: 32px; padding: 20px 24px; background: oklch(98.6% 0.002 247); border-bottom: 1px solid oklch(89% 0.008 250); } .ds-nav__link { position: relative; font-size: 15px; font-weight: 500; color: oklch(23% 0.025 255); text-decoration: none; transition: color 200ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-nav__link::after { content: ''; position: absolute; left: 0; bottom: -6px; height: 2px; width: 100%; border-radius: 2px; background: oklch(45% 0.088 253 / 0.75); transform: scaleX(0); transform-origin: left; transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-nav__link:hover { color: oklch(45% 0.088 253); } .ds-nav__link:hover::after { transform: scaleX(1); } .ds-nav__link--active { color: oklch(45% 0.088 253); } .ds-nav__link--active::after { transform: scaleX(1); background: oklch(45% 0.088 253); }"
     },
     {
       "name": "Chip",
@@ -303,14 +403,6 @@
       "css": ".ds-chip { font-family: Archivo, system-ui, sans-serif; display: inline-block; background: #ffffff; color: oklch(23% 0.025 255); font-size: 13px; font-weight: 600; padding: 6px 14px; border: 1px solid oklch(89% 0.008 250); border-radius: 9999px; margin: 2px; transition: border-color 200ms cubic-bezier(0.23, 1, 0.32, 1), color 200ms cubic-bezier(0.23, 1, 0.32, 1); cursor: pointer; } .ds-chip:hover { border-color: oklch(45% 0.088 253); color: oklch(45% 0.088 253); }"
     },
     {
-      "name": "Occasions-Karte",
-      "kind": "card",
-      "refersTo": "card",
-      "description": "Ware in Echtfarbe: Bild 4:3, Kategoriezeile uppercase, Titel, Notiz, Preis tabellarisch, Anfragen-Link mit Pfeil. Schatten nur bei Hover.",
-      "html": "<article class=\"ds-card\"><div class=\"ds-card__img\"></div><div class=\"ds-card__body\"><p class=\"ds-card__cat\">Banderoliermaschine · 2017</p><h3 class=\"ds-card__title\">Tanner US-2000 AD</h3><p class=\"ds-card__note\">Geprüft und einsatzbereit, mit ATS-Bedienpanel.</p><div class=\"ds-card__foot\"><span class=\"ds-card__price\">CHF 3'500.– VB</span><a class=\"ds-card__link\" href=\"#\">Anfragen <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"5\" y1=\"12\" x2=\"19\" y2=\"12\"/><polyline points=\"12 5 19 12 12 19\"/></svg></a></div></div></article>",
-      "css": ".ds-card { font-family: Archivo, system-ui, sans-serif; width: 300px; background: #ffffff; border: 1px solid oklch(89% 0.008 250); border-radius: 8px; overflow: hidden; color: oklch(23% 0.025 255); transition: box-shadow 300ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-card:hover { box-shadow: 0 8px 24px -12px rgba(20,40,70,0.25); } .ds-card__img { aspect-ratio: 4/3; background: oklch(96.2% 0.005 247); } .ds-card__body { padding: 20px; } .ds-card__cat { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: 0.02em; color: oklch(42% 0.02 255); font-variant-numeric: tabular-nums; } .ds-card__title { margin: 6px 0 0; font-size: 18px; font-weight: 700; font-stretch: 112%; letter-spacing: -0.005em; } .ds-card__note { margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: oklch(42% 0.02 255); } .ds-card__foot { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; } .ds-card__price { font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; } .ds-card__link { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: oklch(45% 0.088 253); text-decoration: none; transition: color 200ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-card__link:hover { color: oklch(29% 0.058 255); }"
-    },
-    {
       "name": "Eingabefeld",
       "kind": "input",
       "refersTo": "input",
@@ -319,77 +411,72 @@
       "css": ".ds-field { font-family: Archivo, system-ui, sans-serif; display: flex; flex-direction: column; gap: 8px; width: 280px; color: oklch(23% 0.025 255); } .ds-field__label { font-size: 14px; font-weight: 600; } .ds-input { font-family: Archivo, system-ui, sans-serif; width: 100%; background: #ffffff; color: oklch(23% 0.025 255); font-size: 15px; padding: 12px 16px; border: 1px solid oklch(89% 0.008 250); border-radius: 6px; transition: border-color 200ms cubic-bezier(0.23, 1, 0.32, 1); box-sizing: border-box; } .ds-input::placeholder { color: oklch(42% 0.02 255 / 0.6); } .ds-input:focus { outline: none; border-color: oklch(45% 0.088 253); }"
     },
     {
-      "name": "Navigation (Desktop)",
-      "kind": "nav",
-      "refersTo": "",
-      "description": "Papier-Header mit Links; aktiver Link Bastech-Blau mit Unterstrich, inaktive mit wachsendem Unterstrich bei Hover.",
-      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav__link ds-nav__link--active\" href=\"#\">Leistungen</a><a class=\"ds-nav__link\" href=\"#\">Occasionsmaschinen</a><a class=\"ds-nav__link\" href=\"#\">Über uns</a><a class=\"ds-nav__link\" href=\"#\">Kontakt</a></nav>",
-      "css": ".ds-nav { font-family: Archivo, system-ui, sans-serif; display: flex; gap: 32px; padding: 20px 24px; background: oklch(98.6% 0.002 247); border-bottom: 1px solid oklch(89% 0.008 250); } .ds-nav__link { position: relative; font-size: 15px; font-weight: 500; color: oklch(23% 0.025 255); text-decoration: none; transition: color 200ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-nav__link::after { content: ''; position: absolute; left: 0; bottom: -6px; height: 2px; width: 100%; border-radius: 2px; background: oklch(45% 0.088 253 / 0.75); transform: scaleX(0); transform-origin: left; transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-nav__link:hover { color: oklch(45% 0.088 253); } .ds-nav__link:hover::after { transform: scaleX(1); } .ds-nav__link--active { color: oklch(45% 0.088 253); } .ds-nav__link--active::after { transform: scaleX(1); background: oklch(45% 0.088 253); }"
-    },
-    {
       "name": "Nachtblau-Band mit Display-Titel",
       "kind": "custom",
       "refersTo": "band-dark",
-      "description": "Signaturfläche: Nachtblau, Display-Titel Archivo 800 wdth 122 mit Himmelblau-Akzent, Sekundärtext Weiss/75.",
-      "html": "<section class=\"ds-band-dark\"><h2 class=\"ds-band-dark__title\">Maschine steht? <span>Wir bringen sie zum Laufen.</span></h2><p class=\"ds-band-dark__text\">Wer anruft, spricht direkt mit dem Techniker.</p></section>",
-      "css": ".ds-band-dark { font-family: Archivo, system-ui, sans-serif; background: oklch(29% 0.058 255); color: oklch(98% 0.005 250); padding: 48px 32px; border-radius: 8px; max-width: 560px; } .ds-band-dark__title { margin: 0; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; font-stretch: 122%; letter-spacing: -0.01em; line-height: 1.02; text-wrap: balance; } .ds-band-dark__title span { color: oklch(80% 0.05 250); } .ds-band-dark__text { margin: 20px 0 0; font-size: 17px; line-height: 1.65; color: oklch(98% 0.005 250 / 0.75); }"
+      "description": "Signaturfläche: Nachtblau, Display-Titel Archivo 800 wdth 122 mit Himmelblau-Akzent, Lead Weiss/80.",
+      "html": "<section class=\"ds-band-dark\"><h2 class=\"ds-band-dark__title\">Verpacken <span>ohne Stillstand.</span></h2><p class=\"ds-band-dark__text\">Beraten, geliefert, in Betrieb genommen und gewartet von Bastech.</p></section>",
+      "css": ".ds-band-dark { font-family: Archivo, system-ui, sans-serif; background: oklch(29% 0.058 255); color: oklch(98% 0.005 250); padding: 48px 32px; border-radius: 8px; max-width: 560px; } .ds-band-dark__title { margin: 0; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; font-stretch: 122%; letter-spacing: -0.01em; line-height: 1.02; text-wrap: balance; } .ds-band-dark__title span { color: oklch(80% 0.05 250); } .ds-band-dark__text { margin: 20px 0 0; font-size: 17px; line-height: 1.65; color: oklch(98% 0.005 250 / 0.8); }"
     }
   ],
   "narrative": {
     "northStar": "Die Werkstatt-Visitenkarte",
-    "overview": "Das System verhält sich wie ein sauber gefrästes Typenschild an einer Maschine: eine Grundfarbe, eine Schrift, keine Verzierung, und alles, was darauf steht, ist überprüfbar. Der Auftritt eines Zwei-Personen-Betriebs, der Industriemaschinen am Laufen hält, muss handfest wirken, nicht wie ein Software-Startup. Deshalb tragen die Titel Gewicht und Breite statt Eleganz, Zahlen laufen tabellarisch wie in einem Katalog, und die Menschen (André, Danilo) sind das prominenteste Bildmotiv, weil sie das eigentliche Produkt sind.\n\nFarblich lebt das System von einer einzigen Familie: dem Bastech-Blau aus dem Logo. Es taucht als tiefe Nachtblau-Fläche im Hero und in den Abschluss-Bändern auf (Committed-Strategie: eine gesättigte Farbe trägt 30–40 % der Fläche), als Aktionsfarbe auf Buttons und Links, und als Himmelblau-Akzent in Titeln auf dunklem Grund. Alles andere ist ein kühl getöntes Neutralraster von Papier über Fläche bis Stahlgrau. Es gibt keine zweite Farbe, keine Verläufe, keine Glas-Effekte.\n\nDichte: mittel. Grosszügige Sektionsabstände, aber Inhalte kompakt gesetzt, mit Listen und Trennlinien statt Kartengittern. Bewegung ist bewusst und sparsam: Reveals beim Scrollen, ein langsam laufendes Herstellerband, ein Umriss-Textband, sonst nichts. Alle Bewegung respektiert Reduced-Motion und funktioniert in Hintergrund-Tabs.",
+    "overview": "**Creative North Star: \"Die Werkstatt-Visitenkarte\"**\n\nDas System verhält sich wie ein sauber gefrästes Typenschild an einer Maschine: eine Grundfarbe, eine Schrift, keine Verzierung, und alles, was darauf steht, ist überprüfbar. Der Auftritt eines Zwei-Personen-Betriebs, der Cyklop-Verpackungsmaschinen liefert und Industrieanlagen am Laufen hält, muss handfest wirken, nicht wie ein Software-Startup. Titel tragen Gewicht und Breite statt Eleganz, Kennwerte laufen tabellarisch wie auf dem Schild an der Maschine, und die beiden Menschen (André, Danilo) stehen mit Name und Nummer überall dort, wo eine Anfrage entstehen kann.\n\nDie Welt hat zwei Materialien. Das erste ist das Nachtblau-Feld: Hero, Katalog-Einstieg, Service-Versprechen, Abschluss-Band, Footer. Das zweite ist der helle Prüfstand: eine weisse Bühne mit Flächen-Boden, auf der echte, freigestellte Cyklop-Maschinen in Echtfarbe stehen, und darunter das Typenschild mit Linienrahmen und tabellarischen Werten. Bühne und Typenschild kehren an jeder Stelle wieder, an der eine Maschine gezeigt wird: im Hero, in den Sortiments-Kacheln, auf jeder Katalogkarte und auf den Detailseiten. Farblich bleibt alles in einer Blaufamilie aus dem Logo, umgeben von kühl getönten Neutralen.\n\nDichte: mittel. Grosszügige Sektionsabstände, Inhalte kompakt gesetzt. Gleichrangige Texte (Leistungen, Occasionen-Register) stehen als Listen mit Trennlinien; Karten sind der Ware vorbehalten, also Maschinenfamilien und Sortiments-Kacheln. Bewegung ist bewusst knapp: ein orchestrierter Moment (der Bühnenwechsel im Hero), ansonsten scroll-gekoppelte CSS-Reveals und ein langsames Umriss-Textband. Kein Inhalt hängt an JavaScript, um sichtbar zu sein.",
     "keyCharacteristics": [
       "Eine Schriftfamilie (Archivo Variable), Kontrast über die Breitenachse statt über Schriftmischung",
-      "Eine Markenfarbe in drei Rollen: Nachtblau-Flächen, Bastech-Blau-Aktionen, Himmelblau-Akzent",
+      "Eine Markenfarbe in drei Rollen: Nachtblau-Flächen, Bastech-Blau-Aktionen, Himmelblau-Akzent auf dunklem Grund",
+      "Maschinen in Echtfarbe auf der hellen Prüfstand-Bühne, technische Daten auf dem Typenschild",
       "Kühl getönte Neutrale, kein Cremeton, kein reines Schwarz",
-      "Echte Menschen und echte Maschinen; Duotone nur für Stimmungsbilder, Echtfarbe für Ware und Porträts",
-      "Flache Flächen, Schatten nur als Reaktion oder für schwebende Elemente",
+      "Flache Flächen, Schatten nur als Reaktion oder für Elemente, die über einem Feld schweben",
       "Saubere Linien-Icons (Feather-Stil), keine Unicode-Pfeile, keine Emojis",
-      "Keine Gedankenstriche im Fliesstext, Schweizer Schreibweise (ss, `CHF 3'500.–`)"
+      "Keine Gedankenstriche im Fliesstext, Schweizer Schreibweise (ss, `CHF 3'500.–`, `2'700 mm`)"
     ],
     "rules": [
       {
         "name": "Die Eine-Familie-Regel",
-        "body": "Es gibt genau eine Buntfarbe. Jede neue Fläche, jeder neue Zustand wird aus Bastech-Blau, Nachtblau, Himmelblau oder Blauton gebaut, oder aus dem Neutralraster. Eine zweite Farbe (Grün für Erfolg, Rot für Fehler) ist nur in Formular-Feedback erlaubt und bleibt dort.",
+        "body": "Es gibt genau eine Buntfarbe. Jede neue Fläche und jeder Zustand wird aus Bastech-Blau, Nachtblau, Himmelblau oder Blauton gebaut, oder aus dem Neutralraster. Fremdfarben stehen nur in den Produktfotos selbst und in Formular-Feedback (Rot für Fehler).",
         "section": "colors"
       },
       {
         "name": "Die Fläche-trägt-Regel",
-        "body": "Sättigung sitzt in grossen Flächen (Hero, Bänder, Footer) und in Aktionen. Sie sitzt nie in Verläufen, Textverläufen, farbigen Seitenstreifen oder Glas-Effekten.",
+        "body": "Sättigung sitzt in grossen Flächen (Hero, Bänder, Footer) und in Aktionen. Sie sitzt nie in weichen Verläufen, Textverläufen, farbigen Seitenstreifen oder Glas-Effekten. Hart gestoppte Bänder (Bühnenboden) und 1px-Rasterlinien sind Flächen, keine Verläufe.",
         "section": "colors"
       },
       {
         "name": "Die Breiten-Regel",
-        "body": "Hierarchie entsteht durch Breite und Gewicht der Archivo, nie durch eine zweite Schriftfamilie. Wer eine Monospace oder Serife einführen will, verlässt das System.",
+        "body": "Hierarchie entsteht durch Breite und Gewicht der Archivo, nie durch eine zweite Schriftfamilie. Monospace oder Serife verlässt das System.",
         "section": "typography"
       },
       {
         "name": "Die Ziffern-Regel",
-        "body": "Alles, was gezählt oder gewählt wird (Telefon, CHF, Baujahr), steht tabellarisch und fett genug, um auf dem Handy in der Werkhalle lesbar zu sein.",
+        "body": "Alles, was gemessen, gezählt oder gewählt wird (Kennwerte, Telefon, CHF, mm), steht tabellarisch und mindestens 600 schwer, lesbar auf dem Handy in der Werkhalle.",
         "section": "typography"
       },
       {
         "name": "Die Reaktions-Regel",
-        "body": "Ruhezustand ist flach. Ein Schatten braucht einen Grund: Hover, Schweben über der Seite oder das eine Hero-Bild. Kein Schatten auf Sektionen, Bändern, Buttons oder Inputs.",
+        "body": "Ruhezustand ist flach. Ein Schatten braucht einen Grund: Hover, Auswahl, Schweben über einem Feld, oder eine Maschine, die auf dem Bühnenboden steht. Kein Schatten auf Sektionen, Bändern, Buttons, Inputs oder dem Typenschild.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** jede neue Fläche aus Papier, Fläche oder Nachtblau bauen und mit 1px Linie trennen; Sektionsabstand 80–96px.",
-      "**Do** Titel in Archivo 800 mit `wdth` 122 setzen, Fliesstext in 400 normalbreit, Zahlen tabellarisch und fett.",
-      "**Do** beide Ansprechpartner mit Name, Rolle und Nummer zeigen, wo eine Kontaktaufnahme möglich ist (Hero, CTA-Band, Kontakt, Footer, mobile Leiste, Assistent).",
-      "**Do** Feather-Linien-Icons aus `components/Icons.tsx` verwenden (Strichstärke 1.8–2), Grösse 14–20px, Farbe erbt vom Text.",
-      "**Do** Duotone (`.duotone`) nur für Stimmungsbilder auf Nachtblau; Occasionsmaschinen und Porträts in Echtfarbe.",
-      "**Do** Reveals so bauen, dass Server-HTML sichtbar ist und die Animation erst nach Hydration und nur in sichtbaren Tabs startet.",
-      "**Do** Schweizer Schreibweise: ss statt ß, `CHF 3'500.–`, Kommas und Punkte statt Gedankenstriche."
+      "**Do** jede neue Fläche aus Papier, Fläche oder Nachtblau bauen und mit 1px Linie trennen; Sektionsabstand 64–96px.",
+      "**Do** Titel in Archivo 800 mit `wdth` 122 setzen, Fliesstext in 400 normalbreit, Kennwerte tabellarisch und mindestens 600.",
+      "**Do** jede Maschine auf die Prüfstand-Bühne stellen (Echtfarbe, freigestellt, unten bündig) und ihre Daten auf ein Typenschild setzen; Preis immer „Preis auf Anfrage\".",
+      "**Do** beide Ansprechpartner mit Name, Rolle und Nummer zeigen, wo eine Kontaktaufnahme möglich ist (Hero ab 640px, Abschluss-Band, Detailseite, Kontakt, Footer, mobile Leiste, Assistent).",
+      "**Do** Feather-Linien-Icons aus `components/Icons.tsx` verwenden (Strichstärke 1.8–2), 14–20px, Farbe erbt vom Text.",
+      "**Do** Reveals rein in CSS mit Scroll-Timeline bauen, Ausgangszustand sichtbar, hinter `@supports` und Reduced Motion.",
+      "**Do** Bewegung mit Bedeutung auf einen orchestrierten Moment pro Seite beschränken und erst nach einer Nutzeraktion auslösen.",
+      "**Do** Schweizer Schreibweise: ss statt ß, `CHF 3'500.–`, `2'700 mm`, Kommas und Punkte statt Gedankenstriche."
     ],
     "donts": [
       "**Don't** eine zweite Schriftfamilie, Monospace-Zahlen oder Uppercase-Tracking-Kicker über Sektionen einführen.",
-      "**Don't** Verläufe, Textverläufe, Glas-Effekte, farbige Seitenstreifen oder Neon-Glows verwenden.",
+      "**Don't** weiche Verläufe, Textverläufe, Glas-Effekte, farbige Seitenstreifen oder Neon-Glows verwenden.",
+      "**Don't** das Typenschild dekorieren (Eckpunkte, Nieten, Prägung, Metallstruktur); Linienrahmen und tabellarische Werte genügen.",
+      "**Don't** Katalogware als Stimmungsfoto, im Duotone oder vor Lagerhallen-Stockbildern zeigen; jede angebotene Maschine steht in Echtfarbe auf der Bühne. Werkstattfotos (revidierte Anlagen, Porträts) bleiben echte Fotos im Bildrahmen.",
       "**Don't** Unicode-Pfeile („→\"), Emojis oder Ping-Punkte als Symbole setzen.",
-      "**Don't** Radien über 8px auf Karten, Bildern oder Sektionen; Vollrund nur für Chips, Avatare und den Assistenten-Button.",
-      "**Don't** Backdrop-Blur auf dem fixen Header (kollabiert das mobile Menü) und keine Inhalte, deren Sichtbarkeit von JavaScript-Animationen abhängt.",
-      "**Don't** Schatten im Ruhezustand auf Sektionen, Bändern, Buttons oder Inputs.",
+      "**Don't** Radien über 8px; Vollrund nur für Chips, Avatare und den Assistenten-Button.",
+      "**Don't** Backdrop-Blur auf dem fixen Header und keine Inhalte, deren Sichtbarkeit von JavaScript oder Timern abhängt.",
+      "**Don't** Schatten im Ruhezustand auf Sektionen, Bändern, Buttons, Inputs oder dem Typenschild.",
       "**Don't** Referenzen, Bewertungen, Zertifikate oder Kundenzahlen darstellen, die nicht in PRODUCT.md als vorhanden geführt sind."
     ]
   }

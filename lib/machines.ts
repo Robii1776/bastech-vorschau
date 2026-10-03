@@ -6,7 +6,6 @@ export type Machine = {
   price?: string;
   note?: string;
   image?: string;
-  featured?: boolean;
 };
 
 export const machines: Machine[] = [
@@ -17,8 +16,7 @@ export const machines: Machine[] = [
     year: "2017",
     price: "CHF 3'500.– VB",
     note: "Geprüft und einsatzbereit, mit ATS-Bedienpanel.",
-    image: "/images/maschine-3.jpeg",
-    featured: true,
+    image: "/images/maschine-3.webp",
   },
   {
     slug: "tanner-us-2000-lb",
@@ -26,8 +24,7 @@ export const machines: Machine[] = [
     category: "Banderoliermaschine",
     price: "CHF 2'000.– VB",
     note: "Drei Einheiten verfügbar, Ultraschall-Verschluss.",
-    image: "/images/maschine-6.jpeg",
-    featured: true,
+    image: "/images/maschine-6.webp",
   },
   {
     slug: "tanner-us-2000-ab",
@@ -35,7 +32,7 @@ export const machines: Machine[] = [
     category: "Banderoliermaschine",
     price: "CHF 3'000.–",
     note: "Fahrbares Untergestell, sofort verfügbar.",
-    image: "/images/maschine-4.jpeg",
+    image: "/images/maschine-4.webp",
   },
   {
     slug: "strapex-smg-10",
@@ -43,8 +40,7 @@ export const machines: Machine[] = [
     category: "Umreifungsautomat",
     price: "Preis auf Anfrage",
     note: "Hochwertig überarbeitet, Swiss Made.",
-    image: "/images/maschine-8.jpeg",
-    featured: true,
+    image: "/images/maschine-8.webp",
   },
   {
     slug: "mosca-ro-m",
@@ -52,8 +48,7 @@ export const machines: Machine[] = [
     category: "Umreifungsmaschine",
     price: "Preis auf Anfrage",
     note: "Zwei Ausführungen verfügbar, geprüft.",
-    image: "/images/maschine-10.jpeg",
-    featured: true,
+    image: "/images/maschine-10.webp",
   },
   {
     slug: "stenz-feeder",
@@ -61,7 +56,7 @@ export const machines: Machine[] = [
     category: "Kuvertanleger",
     price: "Preis auf Anfrage",
     note: "Inklusive Auslageband, betriebsbereit.",
-    image: "/images/maschine-5.jpeg",
+    image: "/images/maschine-5.webp",
   },
   {
     slug: "mbo-z2",

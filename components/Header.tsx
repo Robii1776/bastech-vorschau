@@ -42,29 +42,29 @@ export function Header() {
       <div className="mx-auto flex h-20 max-w-[1320px] items-center justify-between gap-6 px-5 sm:px-8">
         <Link href="/" className="flex items-center gap-3" aria-label="Bastech Betriebe AG, Startseite">
           <Image
-            src={asset("/images/logo-mark.png")}
+            src={asset("/images/logo-mark.webp")}
             alt=""
-            width={44}
-            height={52}
+            width={37}
+            height={44}
             className="h-11 w-auto"
-            priority
+            loading="eager"
           />
           <span className="leading-tight">
             <span className="block text-[17px] font-bold">Bastech Betriebe AG</span>
-            <span className="hidden text-[11px] font-medium tracking-wide text-ink-soft sm:block">
+            <span className="hidden text-[12px] font-medium text-ink-soft sm:block">
               Technische Dienstleistung &amp; Handel
             </span>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-8 lg:flex" aria-label="Hauptnavigation">
+        <nav className="hidden items-center gap-6 lg:flex xl:gap-8" aria-label="Hauptnavigation">
           {nav.map((item) => {
             const active = Boolean(pathname && pathname.startsWith(item.href.replace(/\/$/, "")));
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative text-[15px] font-medium transition-colors duration-200 hover:text-brand ${
+                className={`relative whitespace-nowrap text-[15px] font-medium transition-colors duration-200 hover:text-brand ${
                   active ? "text-brand" : "link-underline text-ink"
                 }`}
               >
@@ -81,7 +81,7 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-5 lg:flex">
-          <div className="flex flex-col items-end gap-0.5">
+          <div className="hidden flex-col items-end gap-0.5 xl:flex">
             {site.contacts.map((c) => (
               <a
                 key={c.short}
@@ -94,9 +94,9 @@ export function Header() {
           </div>
           <Link
             href="/kontakt/"
-            className="pressable rounded-md bg-brand px-5 py-2.5 text-[15px] font-semibold text-on-brand transition-colors duration-200 hover:bg-brand-deep"
+            className="pressable whitespace-nowrap rounded-md bg-brand px-5 py-2.5 text-[15px] font-semibold text-on-brand transition-colors duration-200 hover:bg-brand-deep"
           >
-            Service anfragen
+            Anfrage senden
           </Link>
         </div>
 

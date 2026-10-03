@@ -8,19 +8,20 @@ web
 
 ## Users
 
-Alle drei Zielgruppen sind gleichwertig; die Website muss jede davon abholen:
+Seit 2026 stehen neue Cyklop-Maschinen vorne, der Service ist das Rückgrat (Entscheid des Kunden):
 
-1. **Betriebs- und Produktionsleiter, Techniker mit Störfall.** Eine Maschine steht, die Produktion wartet, gesucht wird vom Handy in der Werkhalle. Job: sofort einen Menschen erreichen, der die Maschine kennt und ehrlich sagt, ob und wie schnell sie wieder läuft.
-2. **Einkäufer und Betriebsinhaber für Occasionsmaschinen.** Suchen geprüfte Gebrauchtmaschinen oder wollen eigene Maschinen verkaufen. Job: Zustand, Preis und Verfügbarkeit einschätzen, besichtigen, anfragen.
+1. **Betriebe, die eine neue Verpackungsmaschine suchen** (Logistik-, Betriebs- und Produktionsleiter, Einkäufer). Sie wollen umreifen, Paletten wickeln, Kartons verschliessen oder Klebeband spenden. Job: die passende Cyklop-Maschine finden, verstehen, wer sie in der Schweiz liefert, in Betrieb nimmt und wartet, und eine Offerte anfordern.
+2. **Betriebs- und Produktionsleiter, Techniker mit Störfall.** Eine Maschine steht, die Produktion wartet, gesucht wird vom Handy in der Werkhalle. Job: sofort einen Menschen erreichen, der die Maschine kennt und ehrlich sagt, ob und wie schnell sie wieder läuft.
 3. **Industriebetriebe mit Automations-, Förder- und Verpackungsprojekten**, die über den Vertriebspartner Colangelo Industrial Solutions kommen. Job: Bastech als Umsetzungs-, Inbetriebnahme- und After-Sales-Partner in der Schweiz verstehen.
+4. **Nebenrolle: Occasionen.** Einzelne geprüfte Gebrauchtmaschinen und Ersatzteile in einem kleinen Register; viele davon sind Fabrikate von Cyklop-Wettbewerbern und werden deshalb nicht beworben.
 
 Gemeinsam: B2B, Deutschschweiz, technisch versiert, wenig Geduld für Marketingprosa, hohes Bedürfnis nach Verbindlichkeit und direktem Kontakt.
 
 ## Product Purpose
 
-Bastech Betriebe AG (Mehlsecken LU, AG seit 2008, UID CHE-114.373.376) bietet technische Dienstleistung und Handel für die Industrie: Service und Revisionen, mechanische Reparaturen, Ersatzteile, An- und Verkauf geprüfter Occasionsmaschinen sowie Neuentwicklungen und Sonderlösungen.
+Bastech Betriebe AG (Mehlsecken LU, AG seit 2008, UID CHE-114.373.376) bietet technische Dienstleistung und Handel für die Industrie. Seit 2026 ist Bastech **Cyklop-Vertriebspartner Schweiz** (Titel ohne Exklusivitätsanspruch): Beratung, Verkauf, Lieferung, Inbetriebnahme, Schulung und Service von Cyklop-Umreifungsmaschinen, Palettenwicklern, Kartonverschliessern/-aufrichtern (Marchetti) und Klebebandspendern. Dazu Service und Revisionen, mechanische Reparaturen und Ersatzteile für alle Fabrikate, Neuentwicklungen und Sonderlösungen, Occasionen als kleines Register.
 
-Die Website ersetzt eine veraltete WordPress-Seite. Sie soll Anfragen erzeugen (Anruf, WhatsApp, Formular), Occasionsmaschinen sichtbar machen und Bastech als seriösen, direkten Partner positionieren. Erfolg heisst: mehr qualifizierte Kontaktaufnahmen, gute Auffindbarkeit über Google (inkl. Google Business Profile) und ein Auftritt, der wie eine 10'000-Franken-Website wirkt.
+Die Website ersetzt eine veraltete WordPress-Seite. Sie soll Anfragen erzeugen (Anruf, Offerte, WhatsApp, Formular), das Cyklop-Sortiment zeigen und Bastech als seriösen, direkten Partner positionieren. Erfolg heisst: mehr qualifizierte Kontaktaufnahmen, gute Auffindbarkeit über Google (inkl. Google Business Profile) und ein Auftritt, der wie eine 10'000-Franken-Website wirkt.
 
 ## Positioning
 
@@ -34,17 +35,20 @@ Zielgruppe ist die **allgemeine Schweizer Industrie**. Die grafische Industrie i
 - Kunden kontaktieren typischerweise per Handy: Anruf, WhatsApp mit Foto/Video der Maschine oder des Typenschilds, seltener Formular.
 - Zwei Ansprechpartner mit je eigener Handynummer: André Basler 079 388 67 68, Danilo Falzarano 079 919 17 29 (Zuordnung vom Kunden noch zu bestätigen).
 - Partnerschaft mit Colangelo Industrial Solutions (Elvis Colangelo, Chiasso TI) für Industrieautomation, Robotik, Fördertechnik, Verpackungs- und End-of-Line-Systeme; Bastech übernimmt technische Unterstützung, Inbetriebnahme und After-Sales-Service.
-- Hersteller, mit denen Bastech vertraut ist: Müller Martini, MBO, ATS-Tanner, Strapex, Mosca, Technotrans, Siemens, SEW Eurodrive, Baumer, Heidolph, Becker, Rietschle.
+- Hersteller, mit denen Bastech vertraut ist: Müller Martini, MBO, ATS-Tanner, Strapex, Mosca, Technotrans, Siemens, SEW Eurodrive, Baumer, Heidolph, Becker, Rietschle. Strapex, Mosca und ATS-Tanner sind Cyklop-Wettbewerber und erscheinen auf der Website nicht mehr als Marken.
+- Cyklop-Sortiment und technische Daten stammen aus der internen Cyklop-Preisliste Schweiz 2026 und von cyklop.com. Die Preisliste selbst (Preise, Händlerrabatte) ist vertraulich und gehört nie ins Repository.
 
 ## Capabilities and Constraints
 
 - Statische Website (Next.js, statischer Export), muss auf beliebigem Hosting laufen und an den Kunden übergebbar sein. Aktuell temporäre Vorschau auf GitHub Pages unter Unterpfad; Livegang später auf eigener Domain (bastechbetriebeag.ch) und Kunden-Accounts.
-- Kontaktformular über Web3Forms (Access-Key noch einzusetzen).
+- Kontaktformular über Web3Forms; Access-Key beim Build als `NEXT_PUBLIC_WEB3FORMS_KEY`. Ohne Key öffnet das Formular das E-Mail-Programm mit der ausgefüllten Anfrage.
+- Suchmaschinen sind gesperrt, bis `npm run build:live` (`NEXT_PUBLIC_ALLOW_INDEXING=true`) bewusst freigibt. Jede Seite trägt eine Content-Security-Policy mit Skript-Hashes (`scripts/csp.mjs`), Header-Vorlagen für Apache (`public/.htaccess`) und Cloudflare/Netlify (`public/_headers`).
 - Regelbasierter Service-Assistent ohne KI-Backend (bewusst, damit die Seite statisch und kostenlos bleibt).
-- Preise in CHF (Beträge aus alter EUR-Liste übernommen, vom Kunden zu bestätigen).
+- **Cyklop-Preise werden nie publiziert:** überall "Preis auf Anfrage", Offerte passend zu Ausführung und Optionen.
+- Occasionspreise in CHF (Beträge aus alter EUR-Liste übernommen, vom Kunden zu bestätigen).
 - Kein Tracking, kein Cookie-Banner.
 - **Bestätigte Zusagen**, die die Website verbindlich machen darf: Rückmeldung unter 24 Stunden; schweizweit im Einsatz; bei Stillstand auch ausserhalb der Bürozeiten telefonisch erreichbar.
-- Offen: Adress-Diskrepanz (Website Mehlsecken vs. Handelsregister Beim Kreuz 21, Langnau b. Reiden), Rollenbezeichnung von Danilo, Erreichbarkeitszeiten im Detail, echte Referenzberichte.
+- Offen: offizielles OK von Cyklop zum Online-Stellen inklusive Bildrechte (bis dahin nur noindex-Vorschau), Exklusivität (nicht behaupten), ob Verbrauchsmaterial und weitere Produkte dazukommen, Adress-Diskrepanz (Website Mehlsecken vs. Handelsregister Beim Kreuz 21, Langnau b. Reiden), Rollenbezeichnung von Danilo, Erreichbarkeitszeiten im Detail, weitere echte Referenzberichte.
 
 ## Brand Commitments
 
@@ -56,21 +60,23 @@ Zielgruppe ist die **allgemeine Schweizer Industrie**. Die grafische Industrie i
 
 ## Evidence on Hand
 
-- Porträts: `public/images/team-inhaber.jpeg` (André Basler), `team-danilo.jpeg` (Danilo Falzarano), `team-elvis.jpeg` (Elvis Colangelo).
-- Maschinenfotos aus dem eigenen Bestand: `public/images/maschine-*.jpeg`, `hero-1.jpg` (Tanner, Strapex, Mosca, Stenz, MBO).
-- Herstellerlogos in `public/logos/` (von Herstellern bzw. Wikimedia bezogen).
-- Ein echtes Testimonial: Patrick Näther, Leiter Technischer Support, Swissprinters AG, Zofingen ("Beeindruckende Einsatzbereitschaft und Flexibilität, enormes Fachwissen. Ein Allrounder mit lösungsorientiertem Handeln.").
+- Porträts: `public/images/team-inhaber.webp` (André Basler), `team-danilo.webp` (Danilo Falzarano), `team-elvis.webp` (Elvis Colangelo), Avatare `avatar-andre.webp`, `avatar-danilo.webp`.
+- Maschinenfotos aus dem eigenen Bestand: `public/images/maschine-*.webp`.
+- Cyklop-Produktfotos (freigestellt, von shop.cyklop.com) und Cyklop-Logos in `public/cyklop/`; Nutzungsrecht mit dem offiziellen OK bestätigen lassen.
+- Herstellerlogos in `public/logos/` (von Herstellern bzw. Wikimedia bezogen), nur noch Fabrikate ohne Konkurrenz zu Cyklop.
+- Ein echtes Testimonial: Patrick Näther, Leiter Technischer Support, Swissprinters AG, Zofingen, wörtlich von der bisherigen Website zitiert (Auszug mit […]).
 - Occasions- und Ersatzteilliste in `lib/machines.ts` (aus alter Produktliste).
 - Partnerprofil Elvis Colangelo (Text vom Kunden geliefert).
-- **Nicht vorhanden, nicht erfinden:** weitere Kundenreferenzen oder Fallberichte, Werkstattfotos, Zertifikate, Google-Bewertungen. Referenz-Beispiele auf der Startseite sind Platzhalter, die durch echte Berichte ersetzt werden.
+- **Nicht vorhanden, nicht erfinden:** weitere Kundenreferenzen oder Fallberichte, Werkstattfotos, Zertifikate, Google-Bewertungen, Herkunftsangaben zu Cyklop über "seit 1912" hinaus.
 
 ## Product Principles
 
-1. **Der Anruf ist die Conversion.** Zwei benannte Handynummern sind auf jeder Seite einen Daumendruck entfernt; WhatsApp und Formular sind zweiter und dritter Weg.
-2. **Menschen vor Maschinen.** André und Danilo sind das Produkt: sichtbar, benannt, mit Gesicht, überall wo Vertrauen entscheidet.
-3. **Ehrlich statt vollmundig.** Nur belegbare Zusagen, nur echte Referenzen, Zustandsbeschreibungen statt Verkaufsprosa.
-4. **Ganze Industrie, keine Nische.** Formulierungen, Beispiele und Metadaten sprechen Produktions-, Verpackungs-, Logistik- und Automationsbetriebe gleichermassen an.
-5. **Übergebbar und wartbar.** Inhalte zentral gepflegt (`lib/site.ts`, `lib/machines.ts`), statisch, ohne laufende Kosten, damit der Kunde die Seite selbst betreiben kann.
+1. **Anruf und Offerte sind die Conversion.** Zwei benannte Handynummern sind auf jeder Seite einen Daumendruck entfernt, "Offerte anfordern" führt mit vorausgefüllter Maschine ins Formular; WhatsApp ist der dritte Weg.
+2. **Preis auf Anfrage, immer.** Keine Preise, Rabatte oder Listenwerte von Cyklop auf der Website oder im Code.
+3. **Menschen vor Maschinen.** André und Danilo sind das Produkt: sichtbar, benannt, mit Gesicht, überall wo Vertrauen entscheidet.
+4. **Ehrlich statt vollmundig.** Nur belegbare Zusagen, nur echte Referenzen, Zustandsbeschreibungen statt Verkaufsprosa.
+5. **Ganze Industrie, keine Nische.** Formulierungen, Beispiele und Metadaten sprechen Produktions-, Verpackungs-, Logistik- und Automationsbetriebe gleichermassen an.
+6. **Übergebbar und wartbar.** Inhalte zentral gepflegt (`lib/site.ts`, `lib/cyklop.ts`, `lib/machines.ts`), statisch, ohne laufende Kosten, damit der Kunde die Seite selbst betreiben kann.
 
 ## Accessibility & Inclusion
 

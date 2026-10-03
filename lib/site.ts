@@ -37,11 +37,25 @@ export const site = {
   uid: "CHE-114.373.376",
   founded: "2008",
   instagram: "https://www.instagram.com/bastechbetriebeag",
+  // TODO Übergabe: Partnertitel erst nach schriftlicher Bestätigung von Cyklop
+  // erweitern (z.B. "exklusiv"); offizielles OK zum Online-Stellen abwarten.
+  partner: {
+    name: "Cyklop",
+    title: "Cyklop-Vertriebspartner Schweiz",
+    since: "1912",
+    url: "https://www.cyklop.com/de-de/",
+  },
 } as const;
 
+/**
+ * Suchmaschinen sind gesperrt, solange nicht ausdrücklich freigegeben.
+ * Freigabe erst mit dem offiziellen OK von Cyklop: `npm run build:live`.
+ */
+export const allowIndexing = process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true";
+
 export const nav = [
-  { href: "/leistungen/", label: "Leistungen" },
-  { href: "/maschinen/", label: "Occasionsmaschinen" },
+  { href: "/verpackungsmaschinen/", label: "Verpackungsmaschinen" },
+  { href: "/leistungen/", label: "Service" },
   { href: "/ueber-uns/", label: "Über uns" },
   { href: "/kontakt/", label: "Kontakt" },
 ] as const;

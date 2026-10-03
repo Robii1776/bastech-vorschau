@@ -4,19 +4,29 @@ import { site } from "@/lib/site";
 import { Reveal } from "@/components/Reveal";
 import { asset } from "@/lib/asset";
 
-export function CtaBand() {
+const variants = {
+  service: {
+    title: "Maschine steht? Wir sind eine Anruflänge entfernt.",
+    text: "Schildern Sie uns kurz das Problem. Sie erhalten innert 24 Stunden eine Rückmeldung mit dem weiteren Vorgehen, bei Stillstand auch ausserhalb der Bürozeiten. Unkompliziert, ehrlich und ohne Callcenter.",
+    href: "/kontakt/",
+    action: "Anfrage senden",
+  },
+  offerte: {
+    title: "Welche Maschine passt zu Ihren Packstücken?",
+    text: "Erzählen Sie uns, was Sie wie oft verpacken. Wir schauen es uns bei Ihnen an und empfehlen die passende Cyklop-Maschine, ohne Überdimensionierung. Die Offerte erhalten Sie passend zu Ausführung und Optionen.",
+    href: "/kontakt/?anliegen=offerte",
+    action: "Offerte anfordern",
+  },
+} as const;
+
+export function CtaBand({ variant = "service" }: { variant?: keyof typeof variants }) {
+  const v = variants[variant];
   return (
     <section className="bg-brand-deep text-on-brand">
       <div className="mx-auto grid max-w-[1320px] items-center gap-10 px-5 py-16 sm:px-8 md:grid-cols-[1.5fr_1fr] md:py-20">
         <Reveal>
-          <h2 className="max-w-[20ch] text-3xl font-bold sm:text-4xl">
-            Maschine steht? Wir sind eine Anruflänge entfernt.
-          </h2>
-          <p className="mt-4 max-w-[52ch] text-[16px] leading-relaxed text-on-brand/75">
-            Schildern Sie uns kurz das Problem. Sie erhalten innert 24 Stunden eine Rückmeldung
-            mit dem weiteren Vorgehen, bei Stillstand auch ausserhalb der Bürozeiten.
-            Unkompliziert, ehrlich und ohne Callcenter.
-          </p>
+          <h2 className="max-w-[20ch] text-3xl font-bold sm:text-4xl">{v.title}</h2>
+          <p className="mt-4 max-w-[52ch] text-[16px] leading-relaxed text-on-brand/75">{v.text}</p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             {site.contacts.map((c) => (
               <a
@@ -29,10 +39,10 @@ export function CtaBand() {
               </a>
             ))}
             <Link
-              href="/kontakt/"
+              href={v.href}
               className="pressable rounded-md border border-on-brand/30 px-6 py-3.5 text-[16px] font-semibold transition-colors duration-200 hover:border-on-brand/60"
             >
-              Anfrage senden
+              {v.action}
             </Link>
           </div>
         </Reveal>
@@ -41,8 +51,8 @@ export function CtaBand() {
           <div className="max-w-[400px]">
             <div className="grid grid-cols-2 gap-4">
               {[
-                ["/images/team-inhaber.jpeg", "André Basler", "Inhaber"],
-                ["/images/team-danilo.jpeg", "Danilo Falzarano", "Service & Technik"],
+                ["/images/team-inhaber.webp", "André Basler", "Inhaber"],
+                ["/images/team-danilo.webp", "Danilo Falzarano", "Service & Technik"],
               ].map(([src, name, role]) => (
                 <figure key={name}>
                   <div className="img-frame relative aspect-[4/5] rounded-lg">

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { Reveal } from "@/components/Reveal";
 import { ContactForm } from "@/components/ContactForm";
+import { MapEmbed } from "@/components/MapEmbed";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Kontakt und Serviceanfrage",
+  title: "Kontakt, Offerte und Serviceanfrage",
   description:
-    "Maschine defekt oder Frage zu einer Occasion? Kontaktieren Sie die Bastech Betriebe AG in Mehlsecken LU. Rückmeldung innert 24 Stunden. Telefon 079 388 67 68.",
+    "Offerte für eine Cyklop-Maschine, Service, Reparatur oder Ersatzteile: Rückmeldung innert 24 Stunden. Bastech Betriebe AG, Mehlsecken LU, Telefon 079 388 67 68.",
+  alternates: { canonical: "/kontakt/" },
 };
 
 export default function KontaktPage() {
@@ -14,8 +16,7 @@ export default function KontaktPage() {
     <>
       <section className="mx-auto max-w-[1320px] px-5 pb-20 pt-10 sm:px-8 md:pt-16">
         <Reveal>
-          <p className="tabular-nums text-[13px] font-medium text-brand">Kontakt</p>
-          <h1 className="mt-4 max-w-[20ch] text-4xl font-bold leading-[1.08] sm:text-5xl">
+          <h1 className="max-w-[20ch] text-4xl font-bold leading-[1.08] sm:text-5xl">
             Schildern Sie uns Ihr Anliegen
           </h1>
           <p className="mt-6 max-w-[54ch] text-[17px] leading-relaxed text-ink-soft">
@@ -96,11 +97,10 @@ export default function KontaktPage() {
       </section>
 
       <section className="border-t border-line">
-        <iframe
+        <MapEmbed
           title="Standort Bastech Betriebe AG auf OpenStreetMap"
+          place={`${site.address.street}, ${site.address.zip} ${site.address.city} ${site.address.canton}`}
           src="https://www.openstreetmap.org/export/embed.html?bbox=7.9448%2C47.2361%2C7.9748%2C47.2561&layer=mapnik&marker=47.2461%2C7.9598"
-          className="h-[420px] w-full"
-          loading="lazy"
         />
         <div className="mx-auto flex max-w-[1320px] justify-end px-5 py-3 sm:px-8">
           <a
@@ -109,7 +109,7 @@ export default function KontaktPage() {
             )}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[14px] font-semibold text-brand transition-colors duration-200 hover:text-brand-deep"
+            className="hit text-[14px] font-semibold text-brand transition-colors duration-200 hover:text-brand-deep"
           >
             Route in Google Maps öffnen
           </a>

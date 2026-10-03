@@ -36,11 +36,27 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  caret-color: var(--color-brand);
+  scrollbar-color: color-mix(in oklch, var(--color-brand) 45%, var(--color-line)) var(--color-surface);
 }
 
 ::selection {
   background: var(--color-brand);
   color: var(--color-on-brand);
+}
+
+a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+/* Lange deutsche Komposita ("Verpackungsmaschinen") dürfen in breiter
+   Display-Schrift auf dem Handy trennen statt überzulaufen */
+h1,
+h2,
+h3 {
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 
 h1,
@@ -72,10 +88,23 @@ p {
   outline: 2px solid var(--color-brand);
   outline-offset: 2px;
 }
+/* Auf Nachtblau wäre Bastech-Blau kaum sichtbar */
+.bg-brand-deep :focus-visible,
+.bg-brand :focus-visible {
+  outline-color: var(--color-brand-soft);
+}
 
-/* Tastbares Feedback auf allen klickbaren Elementen */
+/* Tastbares Feedback auf allen klickbaren Elementen. Die Regel liegt ausserhalb
+   der Tailwind-Layer und gewinnt darum gegen transition-Utilities; deshalb
+   nennt sie die Farb- und Rahmenübergänge der Knöpfe gleich mit. */
 .pressable {
-  transition: transform 160ms var(--ease-out-strong);
+  transition:
+    transform 160ms var(--ease-out-strong),
+    color 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease,
+    opacity 200ms ease,
+    box-shadow 200ms ease;
 }
 .pressable:active {
   transform: scale(0.97);
@@ -85,6 +114,109 @@ p {
 .img-frame {
   overflow: hidden;
   background: var(--color-surface);
+}
+
+/* Scroll-Reveals: an die Scroll-Position gekoppelt statt an Timer oder JS.
+   Ausgangszustand ist immer sichtbar; die Bewegung läuft nur dort, wo
+   Scroll-Timelines unterstützt werden und keine Reduced-Motion-Einstellung
+   gilt. Ein Element ist spätestens fertig eingeblendet, sobald es zu 60 %
+   im Bild steht, darum bleibt auch am Seitenende nichts halb transparent. */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes reveal-clip {
+  from {
+    clip-path: inset(0 0 100% 0 round 8px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 8px);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up both;
+      animation-timing-function: var(--ease-out-strong);
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 8%) entry calc(60% + var(--i, 0) * 8%);
+    }
+    .reveal-img {
+      animation: reveal-clip both;
+      animation-timing-function: var(--ease-in-out-strong);
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+/* Prüfstand: helle Bühne für Maschinen in Echtfarbe. Der Boden ist ein
+   leiser Flächenverlauf; der Schatten kommt aus der Alpha-Maske des Fotos. */
+.stage {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(to bottom, #ffffff 0%, #ffffff 74%, var(--color-surface) 74%, var(--color-surface) 100%);
+}
+.stage-img {
+  filter: drop-shadow(0 22px 18px rgba(15, 30, 50, 0.16));
+}
+/* Fotos mit eigenem weissem Hintergrund: Weiss verschwindet in der Bühne */
+.stage-img[data-opaque="true"] {
+  filter: none;
+  mix-blend-mode: multiply;
+}
+
+/* Typenschild: technische Daten wie auf dem Schild an der Maschine,
+   getragen von Linienrahmen und tabellarischen Werten */
+.typenschild {
+  position: relative;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+/* Typenschild-Werte wechseln mit der Maschine auf der Bühne */
+@keyframes plate-swap {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.plate-swap {
+  animation: plate-swap 380ms var(--ease-out-strong);
+}
+
+/* Trefferfläche kleiner Textlinks auf mindestens 44px erweitern,
+   ohne das Layout zu verschieben (Bedienung mit Handschuh/Daumen) */
+.hit {
+  position: relative;
+}
+.hit::before {
+  content: "";
+  position: absolute;
+  inset: -12px -6px;
+}
+
+/* Platzhalter der Karte: Raster wie auf einem Planblatt */
+/* impeccable-disable-next-line codex-grid-background -- echte Kartenfläche, Platzhalter bis zum Laden */
+.map-grid {
+  background-color: var(--color-surface);
+  background-image:
+    linear-gradient(var(--color-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center;
 }
 
 /* Nav-Links: Unterstrich wächst von links (nur echte Pointer-Geräte) */
@@ -108,16 +240,6 @@ p {
   .link-underline:hover::after {
     transform: scaleX(1);
   }
-}
-
-/* Duotone-Bildbehandlung: Graustufen über Markenblau, wirkt wie ein
-   durchgängig art-direktiertes Fotokonzept */
-.duotone {
-  background: var(--color-brand-deep);
-}
-.duotone img {
-  filter: grayscale(100%) contrast(1.06) brightness(1.04);
-  mix-blend-mode: luminosity;
 }
 
 /* Kinetisches Textband: Umriss-Typo, langsam laufend */

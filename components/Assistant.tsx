@@ -1,9 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { site } from "@/lib/site";
-import { machines } from "@/lib/machines";
+import { categories, type CategoryId } from "@/lib/cyklop";
 import { PhoneIcon, WhatsAppIcon, MailIcon, PlusIcon } from "@/components/Icons";
 
 type Action = { label: string; href: string; external?: boolean; kind: "primary" | "ghost" };
@@ -14,53 +15,90 @@ type Msg = {
   actions?: Action[];
 };
 
-type Flow = "idle" | "stillstand-maschine";
+type Flow = "idle" | "stillstand-maschine" | "neumaschine";
 
 const START_CHIPS = [
+  "Neue Verpackungsmaschine",
   "Maschine steht / Störung",
   "Ersatzteil gesucht",
   "Wartung / Revision",
-  "Occasionsmaschine kaufen",
-  "Maschine verkaufen",
+  "Occasion kaufen oder verkaufen",
 ];
 
 const MACHINE_CHIPS = [
-  "Falzmaschine",
-  "Banderoliermaschine",
   "Umreifungsmaschine",
-  "Anleger / Feeder",
+  "Palettenwickler",
+  "Kartonverschliesser",
+  "Produktionsanlage",
   "Andere Maschine",
 ];
+
+const JOB_CHIPS = categories.map((c) => c.verb);
 
 function wa(text: string) {
   return `${site.whatsapp}?text=${encodeURIComponent(text)}`;
 }
 
-const contactActions = (betreff: string, waText: string): Action[] => [
-  ...site.contacts.map(
-    (c): Action => ({
-      label: `${c.short} ${c.phone}`,
-      href: c.href,
-      kind: c === site.contacts[0] ? "primary" : "ghost",
-    })
-  ),
+const phoneActions = (): Action[] =>
+  site.contacts.map((c, i) => ({ label: `${c.short} ${c.phone}`, href: c.href, kind: i === 0 ? "primary" : "ghost" }));
+
+const contactActions = (anliegen: string, betreff: string, waText: string): Action[] => [
+  ...phoneActions(),
   { label: "Per WhatsApp senden", href: wa(waText), external: true, kind: "ghost" },
-  { label: "Anfrage-Formular", href: `/kontakt/?betreff=${encodeURIComponent(betreff)}`, kind: "ghost" },
+  {
+    label: "Anfrage-Formular",
+    href: `/kontakt/?anliegen=${anliegen}&betreff=${encodeURIComponent(betreff)}`,
+    kind: "ghost",
+  },
 ];
 
 function classify(text: string): string {
   const t = text.toLowerCase();
   const hit = (words: string[]) => words.some((w) => t.includes(w));
   if (hit(["steht", "stillstand", "defekt", "störung", "stoerung", "kaputt", "ausfall", "notfall", "läuft nicht", "laeuft nicht", "fehler", "blockiert"])) return "stillstand";
-  if (hit(["ersatzteil", "teil", "motor", "pumpe", "frequenzumrichter", "messer", "lager", "riemen", "sensor", "steuerung"])) return "ersatzteil";
+  if (hit(["ersatzteil", "motor", "pumpe", "frequenzumrichter", "messer", "lager", "riemen", "sensor", "steuerung"])) return "ersatzteil";
   if (hit(["wartung", "revision", "unterhalt", "intervall", "kontrolle"])) return "wartung";
-  if (hit(["verkaufen", "abgeben", "loswerden", "ausmustern"])) return "verkaufen";
-  if (hit(["kaufen", "occasion", "suche", "angebot", "banderolier", "umreifung", "falzmaschine", "preis"])) return "occasion";
+  if (hit(["occasion", "gebraucht", "verkaufen", "abgeben", "loswerden", "ausmustern"])) return "occasion";
+  if (hit(["umreif", "band"])) return "job:umreifen";
+  if (hit(["wickel", "stretch", "palette", "folie"])) return "job:wickeln";
+  if (hit(["karton", "verschliess", "aufricht"])) return "job:verschliessen";
+  if (hit(["klebeband", "kleben", "abroller", "spender", "nassklebe"])) return "job:kleben";
+  if (hit(["neu", "kaufen", "cyklop", "maschine", "offerte", "angebot", "preis", "verpack"])) return "neumaschine";
   return "unbekannt";
 }
 
+function jobReply(id: CategoryId): Msg[] {
+  const cat = categories.find((c) => c.id === id)!;
+  return [
+    {
+      from: "bot",
+      text:
+        `${cat.title}: ${cat.lead}\n\n` +
+        "Für eine passende Offerte helfen uns diese Angaben: Masse und Gewicht der Packstücke, Mengen pro Tag und der verfügbare Platz. Sie erhalten innert 24 Stunden eine Rückmeldung, der Preis richtet sich nach Ausführung und Optionen.",
+      actions: [
+        { label: `${cat.verb}: Maschinen ansehen`, href: `/verpackungsmaschinen/#${cat.id}`, kind: "primary" },
+        {
+          label: "Offerte anfordern",
+          href: `/kontakt/?anliegen=offerte&betreff=${encodeURIComponent(`Cyklop ${cat.title}`)}`,
+          kind: "ghost",
+        },
+        ...phoneActions().map((a) => ({ ...a, kind: "ghost" as const })),
+      ],
+    },
+  ];
+}
+
 function botReply(intent: string, detail?: string): Msg[] {
+  if (intent.startsWith("job:")) return jobReply(intent.slice(4) as CategoryId);
   switch (intent) {
+    case "neumaschine":
+      return [
+        {
+          from: "bot",
+          text: "Gerne. Als Cyklop-Vertriebspartner beraten, liefern und warten wir neue Verpackungsmaschinen in der ganzen Schweiz. Welche Aufgabe möchten Sie lösen?",
+          chips: JOB_CHIPS,
+        },
+      ];
     case "stillstand":
       return [
         {
@@ -79,7 +117,7 @@ function botReply(intent: string, detail?: string): Msg[] {
             "1. Maschine ausschalten und sichern.\n" +
             "2. Fehlerbild festhalten: Was ist passiert, welche Anzeige, welches Geräusch? Ein Foto oder kurzes Video hilft enorm.\n" +
             "3. Direkt anrufen. Sie sprechen sofort mit dem Techniker und erhalten eine ehrliche Ersteinschätzung, ob sich die Reparatur lohnt und wie schnell wir vor Ort sind.",
-          actions: contactActions(`Störung ${m}`, `Störung an ${m}: `),
+          actions: contactActions("service", `Störung ${m}`, `Störung an ${m}: `),
         },
       ];
     }
@@ -89,7 +127,7 @@ function botReply(intent: string, detail?: string): Msg[] {
           from: "bot",
           text:
             "Am schnellsten geht es so: Fotografieren Sie das Typenschild der Maschine und, falls möglich, das defekte Teil. Senden Sie uns beides per WhatsApp. Wir identifizieren das Teil und melden uns mit Verfügbarkeit und Preis, vieles haben wir ab Lager.",
-          actions: contactActions("Ersatzteile", "Ersatzteil-Anfrage, Typenschild im Anhang: "),
+          actions: contactActions("ersatzteile", "Ersatzteile", "Ersatzteil-Anfrage, Typenschild im Anhang: "),
         },
       ];
     case "wartung":
@@ -97,28 +135,20 @@ function botReply(intent: string, detail?: string): Msg[] {
         {
           from: "bot",
           text:
-            "Gute Entscheidung: Regelmässige Wartung ist die günstigste Versicherung gegen Ausfälle. Wir erstellen Wartungspläne mit fixen Intervallen für Ihren Maschinenpark. Nennen Sie uns kurz Ihre Maschinen (Hersteller und Typ), dann schlagen wir Intervalle und einen fairen Rahmen vor.",
-          actions: contactActions("Revision / Wartung", "Wartungsanfrage für folgende Maschinen: "),
+            "Gute Entscheidung: Regelmässige Wartung ist die günstigste Versicherung gegen Ausfälle. Wir erstellen Wartungspläne mit fixen Intervallen für Ihren Maschinenpark, für Cyklop-Maschinen wie für andere Fabrikate. Nennen Sie uns kurz Ihre Maschinen (Hersteller und Typ).",
+          actions: contactActions("wartung", "Revision / Wartung", "Wartungsanfrage für folgende Maschinen: "),
         },
       ];
     case "occasion":
       return [
         {
           from: "bot",
-          text: `Aktuell sind ${machines.length} geprüfte Occasionsmaschinen ab Lager verfügbar, von Banderolier- über Umreifungsmaschinen bis zum Kuvertanleger. Besichtigung und Test in Mehlsecken sind jederzeit möglich. Suchen Sie etwas Bestimmtes? Wir halten auch Ausschau über unser Netzwerk.`,
-          actions: [
-            { label: "Maschinen ansehen", href: "/maschinen/", kind: "primary" },
-            { label: "Suchauftrag senden", href: `/kontakt/?betreff=${encodeURIComponent("Occasionsmaschine gesucht")}`, kind: "ghost" },
-          ],
-        },
-      ];
-    case "verkaufen":
-      return [
-        {
-          from: "bot",
           text:
-            "Wir kaufen Produktions- und Verpackungsmaschinen aus der Industrie. Senden Sie uns Hersteller, Typ, Baujahr und zwei, drei Fotos per WhatsApp. Sie erhalten eine faire Einschätzung, ohne Verpflichtung. Demontage und Abtransport übernehmen wir bei Bedarf.",
-          actions: contactActions("Maschine verkaufen", "Maschine zu verkaufen: "),
+            "Einzelne geprüfte Gebrauchtmaschinen und Komponenten führen wir im Occasionen-Register. Wollen Sie eine Maschine verkaufen, senden Sie uns Hersteller, Typ, Baujahr und zwei, drei Fotos per WhatsApp, Sie erhalten eine faire Einschätzung.",
+          actions: [
+            { label: "Occasionen-Register", href: "/occasionen/", kind: "primary" },
+            { label: "Maschine per WhatsApp anbieten", href: wa("Maschine zu verkaufen: "), external: true, kind: "ghost" },
+          ],
         },
       ];
     default:
@@ -128,21 +158,19 @@ function botReply(intent: string, detail?: string): Msg[] {
           text:
             "Das klärt sich am schnellsten im direkten Gespräch. Rufen Sie an oder schreiben Sie per WhatsApp, Sie erhalten innert 24 Stunden eine Rückmeldung. Oder wählen Sie eines der Themen:",
           chips: START_CHIPS,
-          actions: [
-            { label: `${site.contacts[0].short} ${site.contacts[0].phone}`, href: site.contacts[0].href, kind: "primary" },
-            { label: "WhatsApp", href: wa(""), external: true, kind: "ghost" },
-          ],
+          actions: [...phoneActions(), { label: "WhatsApp", href: wa(""), external: true, kind: "ghost" }],
         },
       ];
   }
 }
 
 const chipToIntent: Record<string, string> = {
+  "Neue Verpackungsmaschine": "neumaschine",
   "Maschine steht / Störung": "stillstand",
   "Ersatzteil gesucht": "ersatzteil",
   "Wartung / Revision": "wartung",
-  "Occasionsmaschine kaufen": "occasion",
-  "Maschine verkaufen": "verkaufen",
+  "Occasion kaufen oder verkaufen": "occasion",
+  ...Object.fromEntries(categories.map((c) => [c.verb, `job:${c.id}`])),
 };
 
 export function Assistant() {
@@ -158,6 +186,16 @@ export function Assistant() {
   ]);
   const listRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
+  // Der Knopf erscheint erst nach dem ersten Scrollen, damit er im Hero
+  // keine Aktion (Typenschild, "Zur Maschine") verdeckt
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 240);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: reduceMotion ? "auto" : "smooth" });
@@ -169,13 +207,13 @@ export function Assistant() {
 
   function handleChip(chip: string) {
     push({ from: "user", text: chip });
-    if (flow === "stillstand-maschine" || MACHINE_CHIPS.includes(chip)) {
+    if (flow === "stillstand-maschine" && MACHINE_CHIPS.includes(chip)) {
       setFlow("idle");
       push(...botReply("stillstand-advice", chip));
       return;
     }
     const intent = chipToIntent[chip] ?? "unbekannt";
-    if (intent === "stillstand") setFlow("stillstand-maschine");
+    setFlow(intent === "stillstand" ? "stillstand-maschine" : intent === "neumaschine" ? "neumaschine" : "idle");
     push(...botReply(intent));
   }
 
@@ -190,8 +228,9 @@ export function Assistant() {
       push(...botReply("stillstand-advice", text));
       return;
     }
-    const intent = classify(text);
-    if (intent === "stillstand") setFlow("stillstand-maschine");
+    let intent = classify(text);
+    if (flow === "neumaschine" && !intent.startsWith("job:") && intent !== "stillstand") intent = "neumaschine";
+    setFlow(intent === "stillstand" ? "stillstand-maschine" : intent === "neumaschine" ? "neumaschine" : "idle");
     push(...botReply(intent));
   }
 
@@ -202,7 +241,9 @@ export function Assistant() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label={open ? "Assistent schliessen" : "Fragen? Assistent öffnen"}
-        className="pressable fixed bottom-20 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-brand text-on-brand shadow-[0_8px_24px_-8px_rgba(15,30,50,0.5)] transition-colors duration-200 hover:bg-brand-deep lg:bottom-6 lg:right-6"
+        className={`fixed bottom-20 right-4 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-brand text-on-brand shadow-[0_8px_24px_-8px_rgba(15,30,50,0.5)] transition-[opacity,translate,scale,background-color] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-brand-deep active:scale-[0.97] focus-visible:pointer-events-auto focus-visible:translate-y-0 focus-visible:opacity-100 lg:bottom-6 lg:right-6 ${
+          scrolled || open ? "" : "pointer-events-none translate-y-3 opacity-0"
+        }`}
       >
         {open ? (
           <PlusIcon size={24} className="rotate-45" />
@@ -259,23 +300,34 @@ export function Assistant() {
                   )}
                   {m.actions && (
                     <div className="mt-2.5 flex flex-wrap gap-2">
-                      {m.actions.map((a) => (
-                        <a
-                          key={a.label}
-                          href={a.href}
-                          {...(a.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                          className={
-                            a.kind === "primary"
-                              ? "pressable tabular-nums inline-flex items-center gap-2 rounded-md bg-brand px-4 py-2.5 text-[13px] font-bold text-on-brand transition-colors duration-200 hover:bg-brand-deep"
-                              : "pressable inline-flex items-center gap-2 rounded-md border border-line bg-white px-4 py-2.5 text-[13px] font-semibold transition-colors duration-200 hover:border-brand hover:text-brand"
-                          }
-                        >
-                          {a.href.startsWith("tel:") && <PhoneIcon size={14} />}
-                          {a.external && <WhatsAppIcon size={14} />}
-                          {a.href.startsWith("/kontakt") && <MailIcon size={14} />}
-                          {a.label}
-                        </a>
-                      ))}
+                      {m.actions.map((a) => {
+                        const cls =
+                          a.kind === "primary"
+                            ? "pressable tabular-nums inline-flex items-center gap-2 rounded-md bg-brand px-4 py-2.5 text-[13px] font-bold text-on-brand transition-colors duration-200 hover:bg-brand-deep"
+                            : "pressable tabular-nums inline-flex items-center gap-2 rounded-md border border-line bg-white px-4 py-2.5 text-[13px] font-semibold transition-colors duration-200 hover:border-brand hover:text-brand";
+                        const content = (
+                          <>
+                            {a.href.startsWith("tel:") && <PhoneIcon size={14} />}
+                            {a.external && <WhatsAppIcon size={14} />}
+                            {a.href.startsWith("/kontakt") && <MailIcon size={14} />}
+                            {a.label}
+                          </>
+                        );
+                        return a.href.startsWith("/") ? (
+                          <Link key={a.label} href={a.href} onClick={() => setOpen(false)} className={cls}>
+                            {content}
+                          </Link>
+                        ) : (
+                          <a
+                            key={a.label}
+                            href={a.href}
+                            {...(a.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                            className={cls}
+                          >
+                            {content}
+                          </a>
+                        );
+                      })}
                     </div>
                   )}
                 </div>
@@ -298,7 +350,7 @@ export function Assistant() {
                 Senden
               </button>
             </form>
-            <p className="border-t border-line bg-surface px-4 py-2 text-[11px] leading-snug text-ink-soft">
+            <p className="border-t border-line bg-surface px-4 py-2 text-[12px] leading-snug text-ink-soft">
               Automatischer Assistent ohne KI. Verbindliche Auskünfte gibt es am Telefon:{" "}
               <a href={site.phoneHref} className="tabular-nums font-semibold text-brand">{site.phone}</a>
             </p>

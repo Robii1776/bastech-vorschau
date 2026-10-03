@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Über uns: Maschinenbau-Handwerk aus dem Kanton Luzern",
   description:
     "Die Bastech Betriebe AG steht seit 2008 für technische Dienstleistung und Handel für die Industrie. Lernen Sie den Betrieb aus Mehlsecken LU kennen.",
+  alternates: { canonical: "/ueber-uns/" },
 };
 
 export default function UeberUnsPage() {
@@ -17,8 +18,7 @@ export default function UeberUnsPage() {
       <section className="mx-auto max-w-[1320px] px-5 pb-20 pt-10 sm:px-8 md:pt-16">
         <div className="grid items-start gap-12 lg:grid-cols-[1.2fr_1fr]">
           <Reveal>
-            <p className="tabular-nums text-[13px] font-medium text-brand">Über uns</p>
-            <h1 className="mt-4 max-w-[18ch] text-4xl font-bold leading-[1.08] sm:text-5xl">
+            <h1 className="max-w-[18ch] text-4xl font-bold leading-[1.08] sm:text-5xl">
               Handwerk, das Maschinen am Leben hält
             </h1>
             <div className="mt-8 max-w-[62ch] space-y-5 text-[16px] leading-relaxed text-ink-soft">
@@ -30,11 +30,17 @@ export default function UeberUnsPage() {
               <p>
                 Unsere Kundschaft sind Produktions-, Verpackungs-, Logistik- und
                 Industriebetriebe in der ganzen Schweiz, darunter auch Druckereien und
-                Buchbindereien. Viele arbeiten mit Maschinen, für die
-                es offiziell keinen Support mehr gibt. Genau da fangen wir an: Wir kennen die
-                alten Generationen von Müller Martini, MBO, Tanner, Strapex und Mosca so gut wie
-                die aktuellen, und über unser Netzwerk decken wir auch Automation, Robotik und
-                Fördertechnik ab.
+                Buchbindereien. Viele arbeiten mit Maschinen, für die es offiziell keinen Support
+                mehr gibt. Genau da fangen wir an: Wir kennen ältere Maschinengenerationen so gut
+                wie die aktuellen, und über unser Netzwerk decken wir auch Automation, Robotik
+                und Fördertechnik ab.
+              </p>
+              <p>
+                Seit 2026 sind wir zudem {site.partner.title}. Wir beraten,
+                liefern und nehmen neue Umreifungsmaschinen, Palettenwickler,
+                Kartonverschliesser und Klebebandspender der Cyklop-Gruppe in Betrieb, und wir
+                warten sie danach selbst. Cyklop steht seit {site.partner.since} für
+                Verpackungstechnik.
               </p>
               <p>
                 Wir bleiben bewusst klein und direkt. Wer bei uns anruft, spricht mit Inhaber
@@ -62,8 +68,8 @@ export default function UeberUnsPage() {
             <div className="grid grid-cols-2 gap-5">
               {/* TODO Übergabe: Namen/Rollen von Danilo bestätigen lassen */}
               {[
-                ["/images/team-inhaber.jpeg", "André Basler", "Inhaber"],
-                ["/images/team-danilo.jpeg", "Danilo Falzarano", "Service & Technik"],
+                ["/images/team-inhaber.webp", "André Basler", "Inhaber"],
+                ["/images/team-danilo.webp", "Danilo Falzarano", "Service & Technik"],
               ].map(([src, name, role]) => (
                 <figure key={name}>
                   <div className="img-frame relative aspect-[3/4] rounded-lg">
@@ -71,7 +77,7 @@ export default function UeberUnsPage() {
                       src={asset(src)}
                       alt={`${name}, ${role}, Bastech Betriebe AG`}
                       fill
-                      priority
+                      preload
                       sizes="(max-width: 1024px) 45vw, 260px"
                       className="rounded-lg object-cover"
                     />
@@ -137,7 +143,7 @@ export default function UeberUnsPage() {
           <Reveal delay={0.1}>
             <div className="img-frame relative aspect-[4/3] rounded-lg">
               <Image
-                src={asset("/images/maschine-6.jpeg")}
+                src={asset("/images/maschine-6.webp")}
                 alt="Tanner US-2000 L Banderoliermaschine aus dem Bastech-Bestand"
                 fill
                 sizes="(max-width: 1024px) 90vw, 620px"
@@ -168,7 +174,7 @@ export default function UeberUnsPage() {
               <figure>
                 <div className="img-frame relative aspect-[4/5] rounded-lg">
                   <Image
-                    src={asset("/images/team-elvis.jpeg")}
+                    src={asset("/images/team-elvis.webp")}
                     alt="Elvis Colangelo, Business Development & Sales Partner, Colangelo Industrial Solutions"
                     fill
                     sizes="(max-width: 1024px) 90vw, 340px"

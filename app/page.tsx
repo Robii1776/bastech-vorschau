@@ -2,14 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { Reveal, StaggerList } from "@/components/Reveal";
 import { ImageReveal } from "@/components/ImageReveal";
-import { BrandMarquee } from "@/components/BrandMarquee";
 import { KineticBand } from "@/components/KineticBand";
+import { HeroStage } from "@/components/HeroStage";
+import { StageImage } from "@/components/Cyklop";
 import { ArrowRightIcon, PhoneIcon } from "@/components/Icons";
-import { MachineCard } from "@/components/MachineCard";
 import { CtaBand } from "@/components/CtaBand";
 import { Faq, type FaqItem } from "@/components/Faq";
-import { machines } from "@/lib/machines";
+import { categories, familiesBy, serviceSteps, type CategoryId } from "@/lib/cyklop";
 import { site } from "@/lib/site";
+import { ldJson } from "@/lib/jsonld";
 import { asset } from "@/lib/asset";
 
 const services = [
@@ -20,18 +21,13 @@ const services = [
   },
   {
     title: "Mechanische Reparaturen",
-    text: "Schnelle Fehlerdiagnose und fachgerechte Instandsetzung an Produktions- und Verpackungsanlagen, von der Falzmaschine bis zum Umreifungsautomaten, vor Ort oder in unserer Werkstatt.",
+    text: "Schnelle Fehlerdiagnose und fachgerechte Instandsetzung an Produktions- und Verpackungsanlagen, vor Ort oder in unserer Werkstatt.",
     href: "/leistungen/#reparaturen",
   },
   {
     title: "Ersatzteile",
     text: "Kurzfristig lieferbare Ersatz- und Verschleissteile: Motoren, Pumpen, Steuerungen und mehr, auch für ältere Maschinengenerationen praktisch aller Hersteller.",
     href: "/leistungen/#ersatzteile",
-  },
-  {
-    title: "Handel & Occasionen",
-    text: "An- und Verkauf geprüfter Occasionsmaschinen: revidiert, einsatzbereit, ehrlich beschrieben.",
-    href: "/leistungen/#handel",
   },
   {
     title: "Neuentwicklungen",
@@ -42,20 +38,24 @@ const services = [
 
 const faqItems: FaqItem[] = [
   {
+    q: "Was kostet eine Cyklop-Maschine?",
+    a: "Das hängt von Modell, Ausführung und Optionen ab. Deshalb erhalten Sie eine Offerte, die auf Ihre Packstücke, Mengen und Platzverhältnisse zugeschnitten ist. Rufen Sie an oder senden Sie uns Ihre Anfrage, Sie erhalten innert 24 Stunden eine Rückmeldung.",
+  },
+  {
+    q: "Wer liefert und wartet die Cyklop-Maschinen in der Schweiz?",
+    a: "Wir. Bastech berät Sie, liefert, nimmt die Maschine in Betrieb, schult Ihr Team und übernimmt Wartung, Reparaturen und Ersatzteile direkt aus Mehlsecken LU, in der ganzen Schweiz.",
+  },
+  {
     q: "Wie schnell ist Bastech bei einem Maschinenstillstand vor Ort?",
-    a: "Melden Sie sich telefonisch, schildern Sie das Problem. Wir geben Ihnen sofort eine ehrliche Einschätzung und vereinbaren den nächstmöglichen Termin. Bei dringenden Stillständen priorisieren wir Ihren Fall und sind schweizweit unterwegs.",
+    a: "Melden Sie sich telefonisch und schildern Sie das Problem. Sie erhalten sofort eine ehrliche Einschätzung und den nächstmöglichen Termin. Bei Stillstand sind André und Danilo auch ausserhalb der Bürozeiten erreichbar.",
   },
   {
-    q: "Welche Maschinen und Hersteller betreut Bastech?",
-    a: "Wir betreuen Produktions-, Verpackungs- und Förderanlagen in der ganzen Industrie: Umreifungs- und Banderoliermaschinen, Falzmaschinen, Anleger, Antriebe, Pumpen, Steuerungen und Zusatzaggregate, unter anderem von Müller Martini, MBO, Tanner, Strapex, Mosca, Siemens und SEW. Fragen Sie auch bei anderen Herstellern an, wir kennen die meisten."
-  },
-  {
-    q: "Verkauft Bastech auch geprüfte Occasionsmaschinen?",
-    a: "Ja. Alle Occasionsmaschinen werden bei uns geprüft und bei Bedarf revidiert, bevor sie den Betrieb wechseln. Sie erhalten eine transparente Zustandsbeschreibung. Besichtigen und Testen ist jederzeit möglich.",
+    q: "Betreut Bastech auch Maschinen anderer Hersteller?",
+    a: "Ja. Service, Revisionen, Reparaturen und Ersatzteile bieten wir für Produktions-, Verpackungs- und Förderanlagen praktisch aller Fabrikate, unter anderem Müller Martini, MBO, Siemens und SEW.",
   },
   {
     q: "Übernimmt Bastech auch regelmässige Wartungen mit Vertrag?",
-    a: "Gerne. Wir erstellen für Ihre Maschinenflotte einen Wartungsplan mit fixen Intervallen, damit Verschleiss früh erkannt wird und Produktionsausfälle gar nicht erst entstehen.",
+    a: "Gerne. Wir erstellen für Ihren Maschinenpark einen Wartungsplan mit fixen Intervallen, damit Verschleiss früh erkannt wird und Produktionsausfälle gar nicht erst entstehen.",
   },
 ];
 
@@ -69,186 +69,255 @@ const faqJsonLd = {
   })),
 };
 
-export default function HomePage() {
-  const featured = machines.filter((m) => m.featured);
+const tileLayout: Record<CategoryId, { box: string; stage: string; dir: string }> = {
+  umreifen: { box: "lg:col-span-2", stage: "aspect-[4/3] lg:aspect-auto lg:w-[46%] lg:min-h-[340px]", dir: "lg:flex-row" },
+  wickeln: { box: "lg:row-span-2", stage: "aspect-[4/3] lg:aspect-auto lg:flex-1", dir: "" },
+  verschliessen: { box: "", stage: "mt-auto aspect-[4/3]", dir: "" },
+  kleben: { box: "", stage: "mt-auto aspect-[4/3]", dir: "" },
+};
 
+export default function HomePage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(faqJsonLd)} />
 
-      {/* Hero */}
+      {/* Hero: auf dem Handy folgt die Produktbühne direkt auf den Titel,
+          die Telefonnummern trägt dort die feste Aktionsleiste */}
       <section className="bg-brand-deep text-on-brand">
-        <div className="mx-auto max-w-[1320px] px-5 pt-14 sm:px-8 md:pt-20">
-          <div className="grid items-center gap-12 pb-16 md:pb-20 lg:grid-cols-[1.2fr_1fr]">
-            <Reveal>
-              <p className="text-[15px] font-semibold text-on-brand/65">
-                Maschinenservice und Handel für die Schweizer Industrie, seit {site.founded}
-              </p>
-              <h1 className="mt-5 max-w-[14ch] text-5xl sm:text-6xl lg:text-7xl">
-                Maschine steht? <span className="text-brand-soft">Wir bringen sie zum Laufen.</span>
+        <div className="mx-auto max-w-[1320px] px-5 pt-6 sm:px-8 md:pt-16">
+          <div className="grid gap-y-8 pb-14 lg:grid-cols-[1.05fr_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-0 lg:pb-16">
+            <div className="lg:col-start-1 lg:row-start-1 lg:pt-10">
+              <h1 className="max-w-[13ch] text-[clamp(3rem,6vw,4.5rem)] hyphens-manual">
+                Verpacken <span className="text-brand-soft">ohne Stillstand.</span>
               </h1>
-              <p className="mt-6 max-w-[52ch] text-[17px] leading-relaxed text-on-brand/75">
-                Reparaturen, Revisionen, Ersatzteile und geprüfte Occasionsmaschinen für
-                Produktions-, Verpackungs- und Förderanlagen in der ganzen Schweizer Industrie.
-                Wer anruft, spricht direkt mit dem Techniker.
+              <div className="mt-4 flex items-center gap-3 lg:hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={asset("/cyklop/cyklop-logo-white.webp")}
+                  alt="Cyklop"
+                  width={109}
+                  height={24}
+                  className="h-6 w-auto"
+                />
+                <span className="text-[14px] font-semibold text-on-brand/80">Vertriebspartner Schweiz</span>
+              </div>
+            </div>
+
+            <div className="relative z-10 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:-mb-32">
+              <HeroStage />
+            </div>
+
+            <div className="lg:col-start-1 lg:row-start-2 lg:mt-6">
+              <p className="max-w-[50ch] text-[17px] leading-relaxed text-on-brand/80">
+                Umreifungsmaschinen, Palettenwickler, Kartonverschliesser und Klebebandspender von
+                Cyklop. Beraten, geliefert, in Betrieb genommen und gewartet von Bastech, direkt
+                aus Mehlsecken LU.
               </p>
-              <div className="mt-9 flex flex-wrap items-center gap-3">
+              <div className="mt-7 grid gap-3 sm:flex sm:flex-wrap sm:items-center lg:mt-9">
                 {site.contacts.map((c) => (
                   <a
                     key={c.short}
                     href={c.href}
-                    className="pressable flex items-center gap-3 rounded-md bg-white px-5 py-3.5 text-brand-deep transition-opacity duration-200 hover:opacity-90"
+                    className="pressable hidden items-center gap-3 rounded-md bg-white px-5 py-3.5 text-brand-deep transition-opacity duration-200 hover:opacity-90 sm:flex"
                   >
                     <PhoneIcon size={17} />
                     <span className="leading-tight">
-                      <span className="block text-[12px] font-semibold text-brand">{c.short} · {c.role}</span>
+                      <span className="block text-[12px] font-semibold text-brand">
+                        {c.short} · {c.role}
+                      </span>
                       <span className="tabular-nums block text-[16px] font-bold">{c.phone}</span>
                     </span>
                   </a>
                 ))}
                 <Link
-                  href="/kontakt/"
-                  className="pressable rounded-md border border-on-brand/30 px-6 py-4 text-[16px] font-semibold transition-colors duration-200 hover:border-on-brand/70"
+                  href="/kontakt/?anliegen=offerte"
+                  className="pressable rounded-md bg-white px-6 py-4 text-center text-[16px] font-semibold text-brand-deep transition-opacity duration-200 hover:opacity-90 sm:border sm:border-on-brand/30 sm:bg-transparent sm:text-on-brand sm:transition-colors sm:hover:border-on-brand/70 sm:hover:opacity-100"
                 >
-                  Service anfragen
+                  Offerte anfordern
                 </Link>
               </div>
-              <div className="mt-7 flex items-center gap-3">
-                <div className="flex -space-x-2.5">
-                  {[
-                    ["/images/team-inhaber.jpeg", "André Basler"],
-                    ["/images/team-danilo.jpeg", "Danilo Falzarano"],
-                  ].map(([src, name]) => (
-                    <Image
-                      key={name}
-                      src={asset(src)}
-                      alt={name}
-                      width={44}
-                      height={44}
-                      className="h-11 w-11 rounded-full border-2 border-brand-deep object-cover"
-                    />
-                  ))}
-                </div>
-                <p className="max-w-[40ch] text-[14px] font-medium leading-snug text-on-brand/70">
-                  Sie sprechen direkt mit André und Danilo. Rückmeldung unter 24 Stunden,
-                  schweizweit im Einsatz, bei Stillstand auch ausserhalb der Bürozeiten erreichbar.
-                </p>
-              </div>
-              <Link
-                href="/maschinen/"
-                className="group mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-brand-soft transition-colors duration-200 hover:text-on-brand"
-              >
-                {machines.length} Occasionsmaschinen ab Lager verfügbar
-                <ArrowRightIcon size={16} className="transition-transform duration-200 group-hover:translate-x-1" />
-              </Link>
-            </Reveal>
 
-            <Reveal delay={0.15} y={0} className="relative z-10 lg:-mb-24">
-              <ImageReveal className="img-frame duotone relative aspect-[3/4] w-full rounded-lg shadow-[0_32px_80px_-32px_rgba(5,15,35,0.8)]">
-                <div className="relative h-full w-full">
-                  <Image
-                    src={asset("/images/maschine-3.jpeg")}
-                    alt="Tanner US-2000 AD Banderoliermaschine, komplett revidiert in der Bastech-Werkstatt"
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 90vw, 560px"
-                    className="rounded-lg object-cover"
+              <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-on-brand/15 pt-6">
+                <div className="hidden items-center gap-3 lg:flex">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={asset("/cyklop/cyklop-logo-white.webp")}
+                    alt="Cyklop"
+                    width={109}
+                    height={24}
+                    className="h-6 w-auto"
                   />
+                  <span className="text-[14px] font-semibold text-on-brand/80">Vertriebspartner Schweiz</span>
                 </div>
-              </ImageReveal>
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-4 rounded-md bg-white/95 px-4 py-3 shadow-[0_8px_24px_-12px_rgba(5,15,35,0.5)] backdrop-blur">
-                <div>
-                  <p className="text-[13px] font-bold text-ink">Revision · Handel · Ersatzteile</p>
-                  <p className="text-[12px] text-ink-soft">Direkt aus der Werkstatt Mehlsecken LU</p>
+                <div className="flex items-center gap-3">
+                  <div className="flex -space-x-2.5">
+                    {[
+                      ["/images/avatar-andre.webp", "André Basler"],
+                      ["/images/avatar-danilo.webp", "Danilo Falzarano"],
+                    ].map(([src, name]) => (
+                      <Image
+                        key={name}
+                        src={asset(src)}
+                        alt={name}
+                        width={40}
+                        height={40}
+                        className="h-10 w-10 rounded-full border-2 border-brand-deep object-cover"
+                      />
+                    ))}
+                  </div>
+                  <p className="max-w-[30ch] text-[14px] leading-snug text-on-brand/75">
+                    Sie sprechen direkt mit André und Danilo, auch bei Stillstand ausserhalb der Bürozeiten.
+                  </p>
                 </div>
-                <Link
-                  href="/maschinen/"
-                  className="group/hero inline-flex shrink-0 items-center gap-1.5 text-[13px] font-semibold text-brand transition-colors duration-200 hover:text-brand-deep"
-                >
-                  Occasionen
-                  <ArrowRightIcon size={14} className="transition-transform duration-200 group-hover/hero:translate-x-0.5" />
-                </Link>
               </div>
-            </Reveal>
+            </div>
           </div>
         </div>
       </section>
 
-      <BrandMarquee />
+      {/* Sortiment */}
+      <section id="sortiment" className="mx-auto max-w-[1320px] px-5 pb-20 pt-16 sm:px-8 md:pb-24 lg:pt-44">
+        <Reveal className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <h2 className="max-w-[16ch] text-3xl sm:text-4xl">Vier Aufgaben, eine Adresse</h2>
+            <p className="mt-3 max-w-[56ch] text-[16px] leading-relaxed text-ink-soft">
+              Das Cyklop-Sortiment für die Schweiz, beraten, geliefert und gewartet von Bastech.
+              Cyklop steht seit {site.partner.since} für Verpackungstechnik. Preise auf Anfrage,
+              passend zu Ausführung und Optionen.
+            </p>
+          </div>
+          <Link
+            href="/verpackungsmaschinen/"
+            className="hit group inline-flex items-center gap-2 text-[15px] font-semibold text-brand transition-colors duration-200 hover:text-brand-deep"
+          >
+            Ganzes Sortiment
+            <ArrowRightIcon size={16} className="transition-transform duration-200 group-hover:translate-x-1" />
+          </Link>
+        </Reveal>
 
-      {/* Leistungen */}
-      <section className="border-y border-line bg-surface">
-        <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 md:py-24">
-          <Reveal className="flex flex-wrap items-end justify-between gap-6">
-            <h2 className="max-w-[18ch] text-3xl font-bold sm:text-4xl">
-              Alles aus einer Hand, vom Ersatzteil bis zur Revision
-            </h2>
-            <Link
-              href="/leistungen/"
-              className="text-[15px] font-semibold text-brand transition-colors duration-200 hover:text-brand-deep"
-            >
-              Alle Leistungen
-            </Link>
-          </Reveal>
-
-          <StaggerList
-            className="mt-12 divide-y divide-line border-t border-line"
-            items={services.map((s) => (
+        <StaggerList
+          className="mt-10 grid gap-5 lg:grid-cols-3 lg:grid-rows-[auto_auto]"
+          items={categories.map((cat) => {
+            const fams = familiesBy(cat.id);
+            const l = tileLayout[cat.id];
+            return (
               <Link
-                key={s.href}
-                href={s.href}
-                className="group grid gap-2 py-6 transition-colors duration-200 sm:grid-cols-[260px_1fr_auto] sm:items-baseline sm:gap-8"
+                key={cat.id}
+                href={`/verpackungsmaschinen/#${cat.id}`}
+                className={`group flex h-full flex-col overflow-hidden rounded-lg border border-line bg-white transition-[border-color,box-shadow] duration-300 hover:border-brand/40 hover:shadow-[0_8px_24px_-12px_rgba(20,40,70,0.25)] ${l.dir}`}
               >
-                <h3 className="text-lg font-bold transition-colors duration-200 group-hover:text-brand">
-                  {s.title}
-                </h3>
-                <p className="max-w-[64ch] text-[15px] leading-relaxed text-ink-soft">{s.text}</p>
-                <ArrowRightIcon
-                  size={18}
-                  className="hidden text-brand opacity-0 transition-all duration-200 group-hover:translate-x-1 group-hover:opacity-100 sm:block"
+                <div className={`flex flex-col p-6 ${l.dir ? "lg:flex-1" : ""}`}>
+                  <h3 className="text-3xl font-extrabold [font-stretch:122%]">{cat.verb}</h3>
+                  <p className="mt-1 text-[15px] font-semibold text-brand">{cat.title}</p>
+                  <p className="mt-3 max-w-[44ch] text-[15px] leading-relaxed text-ink-soft">{cat.lead}</p>
+                  <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={`Modelle ${cat.title}`}>
+                    {fams.map((f) => (
+                      <li
+                        key={f.slug}
+                        className="tabular-nums rounded border border-line bg-surface px-2 py-0.5 text-[13px] font-semibold"
+                      >
+                        {f.name.replace(/^(Kartonverschliesser|Kartonaufrichter) /, "")}
+                      </li>
+                    ))}
+                  </ul>
+                  <span className={`mt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-brand ${l.dir ? "lg:mt-auto lg:pt-5" : ""}`}>
+                    {cat.verb} ansehen
+                    <ArrowRightIcon size={14} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </span>
+                </div>
+                <StageImage
+                  src={cat.heroImage}
+                  alt={`${cat.title} von Cyklop`}
+                  sizes="(max-width: 1024px) 90vw, 440px"
+                  className={l.stage}
                 />
               </Link>
+            );
+          })}
+          itemClassNames={categories.map((cat) => tileLayout[cat.id].box)}
+        />
+      </section>
+
+      <KineticBand />
+
+      {/* Von der Offerte bis zur Wartung */}
+      <section className="border-y border-line bg-surface">
+        <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 md:py-24">
+          <Reveal>
+            <h2 className="max-w-[20ch] text-3xl sm:text-4xl">Gekauft bei Bastech, betreut von Bastech</h2>
+            <p className="mt-3 max-w-[58ch] text-[16px] leading-relaxed text-ink-soft">
+              Eine neue Maschine ist erst dann gut, wenn sie bei Ihnen läuft. Deshalb begleiten wir
+              jede Cyklop-Maschine von der ersten Beratung bis zur Wartung, mit denselben zwei
+              Ansprechpartnern.
+            </p>
+          </Reveal>
+          <StaggerList
+            className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4"
+            items={serviceSteps.map((step, i) => (
+              <div key={step.title} className="border-t-2 border-brand pt-5">
+                <p className="tabular-nums text-[15px] font-bold text-brand">{i + 1}</p>
+                <h3 className="mt-2 text-lg">{step.title}</h3>
+                <p className="mt-2 max-w-[38ch] text-[15px] leading-relaxed text-ink-soft">{step.text}</p>
+              </div>
             ))}
           />
         </div>
       </section>
 
-      <KineticBand />
-
-      {/* Occasionsmaschinen */}
+      {/* Service für den ganzen Maschinenpark */}
       <section className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 md:py-24">
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <h2 className="max-w-[20ch] text-3xl font-bold sm:text-4xl">
-              Geprüfte Occasionsmaschinen
-            </h2>
-            <p className="mt-3 max-w-[52ch] text-[16px] leading-relaxed text-ink-soft">
-              Revidiert, getestet und sofort verfügbar. Ehrliche Zustandsbeschreibung statt Verkaufsprosa.
+            <h2 className="max-w-[20ch] text-3xl sm:text-4xl">Service für Ihren ganzen Maschinenpark</h2>
+            <p className="mt-3 max-w-[56ch] text-[16px] leading-relaxed text-ink-soft">
+              Nicht nur für Cyklop: Wir warten, reparieren und revidieren Produktions- und
+              Verpackungsanlagen praktisch aller Fabrikate.
             </p>
           </div>
           <Link
-            href="/maschinen/"
-            className="text-[15px] font-semibold text-brand transition-colors duration-200 hover:text-brand-deep"
+            href="/leistungen/"
+            className="hit group inline-flex items-center gap-2 text-[15px] font-semibold text-brand transition-colors duration-200 hover:text-brand-deep"
           >
-            Alle Maschinen
+            Alle Leistungen
+            <ArrowRightIcon size={16} className="transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
         </Reveal>
 
         <StaggerList
-          className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
-          items={featured.map((m) => (
-            <MachineCard key={m.slug} machine={m} />
+          className="mt-10 divide-y divide-line border-y border-line"
+          items={services.map((s) => (
+            <Link
+              key={s.href}
+              href={s.href}
+              className="group grid gap-2 py-6 sm:grid-cols-[260px_1fr_auto] sm:items-baseline sm:gap-8"
+            >
+              <h3 className="text-lg transition-colors duration-200 group-hover:text-brand">{s.title}</h3>
+              <p className="max-w-[64ch] text-[15px] leading-relaxed text-ink-soft">{s.text}</p>
+              <ArrowRightIcon
+                size={18}
+                className="hidden text-brand opacity-0 transition-[opacity,transform] duration-200 group-hover:translate-x-1 group-hover:opacity-100 sm:block"
+              />
+            </Link>
           ))}
         />
+        <Reveal className="mt-6">
+          <p className="text-[14px] text-ink-soft">
+            Einzelne geprüfte Gebrauchtmaschinen führen wir im{" "}
+            <Link href="/occasionen/" className="hit font-semibold text-brand underline-offset-4 hover:underline">
+              Occasionen-Register
+            </Link>
+            .
+          </p>
+        </Reveal>
       </section>
 
       {/* Warum Bastech */}
       <section className="border-y border-line bg-surface">
         <div className="mx-auto grid max-w-[1320px] items-center gap-12 px-5 py-20 sm:px-8 md:py-24 lg:grid-cols-[1fr_1.1fr]">
-          <ImageReveal className="order-2 lg:order-1 img-frame relative aspect-[4/5] max-h-[520px] rounded-lg">
+          <ImageReveal className="img-frame relative order-2 aspect-[4/5] max-h-[520px] rounded-lg lg:order-1">
             <div className="relative h-full w-full">
               <Image
-                src={asset("/images/maschine-2.jpeg")}
+                src={asset("/images/maschine-2.webp")}
                 alt="Revidierter Anleger mit Bastech Betriebe AG Typenschild"
                 fill
                 sizes="(max-width: 1024px) 90vw, 520px"
@@ -258,9 +327,7 @@ export default function HomePage() {
           </ImageReveal>
 
           <Reveal delay={0.1} className="order-1 lg:order-2">
-            <h2 className="max-w-[18ch] text-3xl font-bold sm:text-4xl">
-              Warum Betriebe mit Bastech arbeiten
-            </h2>
+            <h2 className="max-w-[18ch] text-3xl sm:text-4xl">Warum Betriebe mit Bastech arbeiten</h2>
             <ul className="mt-8 space-y-6">
               {[
                 [
@@ -273,7 +340,7 @@ export default function HomePage() {
                 ],
                 [
                   "Ehrliche Beratung",
-                  "Wenn sich eine Reparatur nicht lohnt, sagen wir es Ihnen. Wenn eine Occasion die bessere Wahl ist, finden wir sie.",
+                  "Wenn sich eine Reparatur nicht lohnt, sagen wir es Ihnen. Und wenn eine kleinere Maschine reicht, verkaufen wir Ihnen keine grössere.",
                 ],
               ].map(([title, text]) => (
                 <li key={title}>
@@ -282,136 +349,53 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-
           </Reveal>
         </div>
       </section>
 
-      {/* Referenzen */}
+      {/* Referenzen: nur echte, wörtlich zitierte Stimmen */}
       <section id="referenzen" className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 md:py-24">
-        <Reveal>
-          <h2 className="text-3xl sm:text-4xl">Referenzen</h2>
-        </Reveal>
-        <Reveal delay={0.08}>
-          <blockquote className="mt-10 max-w-[46ch]">
-            <p className="text-2xl font-bold leading-snug text-brand-deep sm:text-3xl">
-              «Beeindruckende Einsatzbereitschaft und Flexibilität, enormes Fachwissen. Ein
-              Allrounder mit lösungsorientiertem Handeln.»
+        <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <Reveal>
+            <h2 className="text-3xl sm:text-4xl">Referenzen</h2>
+            <p className="mt-3 max-w-[36ch] text-[16px] leading-relaxed text-ink-soft">
+              Seit {site.founded} betreuen wir Produktions- und Verpackungsanlagen in der ganzen
+              Schweiz.
             </p>
-            <footer className="mt-5 text-[15px] text-ink-soft">
-              <span className="font-semibold text-ink">Patrick Näther</span>, Leiter Technischer
-              Support, Swissprinters AG, Zofingen
-            </footer>
-          </blockquote>
-        </Reveal>
-
-        {/* TODO Übergabe: durch echte Referenzberichte des Kunden ersetzen */}
-        <StaggerList
-          className="mt-14 grid gap-10 border-t border-line pt-10 md:grid-cols-3"
-          items={[
-            [
-              "Tanner US-2000",
-              "Ultraschall-Banderoliermaschinen komplett revidiert",
-              "Mehrere Einheiten geprüft, überholt und wieder im Kundeneinsatz.",
-            ],
-            [
-              "Strapex SMG 10",
-              "Umreifungsautomat hochwertig überarbeitet",
-              "Vom Occasionskauf bis zur Inbetriebnahme aus einer Hand.",
-            ],
-            [
-              "Stenz Feeder",
-              "Kuvertanleger instandgesetzt und ergänzt",
-              "Mit Auslageband aufgebaut, eingestellt und übergeben.",
-            ],
-          ].map(([machine, task, result]) => (
-            <article key={machine}>
-              <h3 className="text-lg">{machine}</h3>
-              <p className="mt-1 text-[15px] font-semibold text-brand">{task}</p>
-              <p className="mt-2 max-w-[40ch] text-[15px] leading-relaxed text-ink-soft">{result}</p>
-            </article>
-          ))}
-        />
-        <Reveal className="mt-10">
-          <p className="text-[14px] text-ink-soft">
-            Weitere Referenzberichte folgen laufend. Fragen Sie uns nach Ansprechpartnern in
-            Ihrer Branche.
-          </p>
-        </Reveal>
-      </section>
-
-      {/* Ablauf */}
-      <section className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 md:py-24">
-        <Reveal>
-          <h2 className="max-w-[22ch] text-3xl font-bold sm:text-4xl">
-            Vom Anruf bis zur laufenden Maschine
-          </h2>
-          <p className="mt-3 max-w-[54ch] text-[16px] leading-relaxed text-ink-soft">
-            Kein Ticketsystem, keine Umwege. So arbeiten wir, wenn bei Ihnen eine Maschine steht
-            oder eine Revision ansteht.
-          </p>
-        </Reveal>
-        <StaggerList
-          className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4"
-          items={[
-            [
-              "1",
-              "Kontakt aufnehmen",
-              "Anruf, WhatsApp oder Formular. Schildern Sie kurz, welche Maschine betroffen ist und was passiert ist.",
-            ],
-            [
-              "2",
-              "Ehrliche Einschätzung",
-              "Sie erhalten innert 24 Stunden eine erste Diagnose und eine klare Empfehlung, ob sich der Eingriff lohnt.",
-            ],
-            [
-              "3",
-              "Einsatz",
-              "Reparatur oder Revision, bei Ihnen vor Ort oder in unserer Werkstatt in Mehlsecken. Termintreu und sauber.",
-            ],
-            [
-              "4",
-              "Abnahme & Dokumentation",
-              "Die Maschine läuft, der Zustand ist dokumentiert. Auf Wunsch planen wir gleich das nächste Wartungsfenster.",
-            ],
-          ].map(([num, title, text]) => (
-            <div key={num}>
-              <p className="tabular-nums text-[15px] font-medium text-brand">{num}</p>
-              <h3 className="mt-2 text-lg font-bold">{title}</h3>
-              <p className="mt-2 max-w-[38ch] text-[15px] leading-relaxed text-ink-soft">{text}</p>
-            </div>
-          ))}
-        />
-        <Reveal className="mt-12 flex flex-wrap items-center gap-4">
-          <a
-            href={site.phoneHref}
-            className="pressable rounded-md bg-brand px-7 py-4 tabular-nums text-[16px] font-medium text-on-brand transition-colors duration-200 hover:bg-brand-deep"
-          >
-            {site.phone}
-          </a>
-          <a
-            href={site.whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="pressable rounded-md border border-line bg-white px-7 py-4 text-[16px] font-semibold transition-colors duration-200 hover:border-brand hover:text-brand"
-          >
-            Per WhatsApp schreiben
-          </a>
-        </Reveal>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <blockquote className="max-w-[46ch]">
+              <p className="text-2xl font-bold leading-snug text-brand-deep sm:text-3xl">
+                «Die Zusammenarbeit zeichnet sich durch eine beeindruckende Einsatzbereitschaft und
+                Flexibilität aus. […] Ein Partner, auf den wir uns jederzeit verlassen können und
+                den wir uneingeschränkt weiterempfehlen.»
+              </p>
+              <footer className="mt-5 text-[15px] text-ink-soft">
+                <span className="font-semibold text-ink">Patrick Näther</span>, Leiter Technischer
+                Support, Swissprinters AG, Zofingen
+              </footer>
+            </blockquote>
+          </Reveal>
+        </div>
       </section>
 
       {/* FAQ */}
       <section className="border-t border-line">
         <div className="mx-auto max-w-[880px] px-5 py-20 sm:px-8 md:py-24">
-        <Reveal>
-          <h2 className="text-3xl font-bold sm:text-4xl">Häufige Fragen</h2>
-          <p className="mt-3 max-w-[56ch] text-[16px] leading-relaxed text-ink-soft">
-            Kurz und ehrlich beantwortet. Für alles andere:{" "}
-            <a href={site.phoneHref} className="tabular-nums font-medium text-brand">
-              {site.phone}
-            </a>
-          </p>
-        </Reveal>
+          <Reveal>
+            <h2 className="text-3xl sm:text-4xl">Häufige Fragen</h2>
+            <p className="mt-3 max-w-[56ch] text-[16px] leading-relaxed text-ink-soft">
+              Kurz und ehrlich beantwortet. Für alles andere rufen Sie{" "}
+              <a href={site.contacts[0].href} className="font-semibold text-brand">
+                André
+              </a>{" "}
+              oder{" "}
+              <a href={site.contacts[1].href} className="font-semibold text-brand">
+                Danilo
+              </a>{" "}
+              an.
+            </p>
+          </Reveal>
           <Reveal delay={0.1} className="mt-10">
             <Faq items={faqItems} />
           </Reveal>

@@ -1,4 +1,4 @@
-const words = ["Service", "Revision", "Reparatur", "Ersatzteile", "Occasionen"];
+const words = ["Umreifen", "Wickeln", "Verschliessen", "Kleben", "Service"];
 
 /**
  * Kinetisches Umriss-Textband: benennt das Kerngeschäft, bringt Bewegung

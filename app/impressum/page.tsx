@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Impressum",
   description: "Impressum der Bastech Betriebe AG, Mehlsecken LU.",
   robots: { index: false },
+  alternates: { canonical: "/impressum/" },
 };
 
 export default function ImpressumPage() {
@@ -53,9 +54,10 @@ export default function ImpressumPage() {
           <p className="mt-3 text-ink-soft">
             Die Inhalte dieser Website wurden mit grösstmöglicher Sorgfalt erstellt. Die
             {" "}{site.name} übernimmt jedoch keine Gewähr für die Richtigkeit, Vollständigkeit und
-            Aktualität der bereitgestellten Inhalte. Angebote zu Occasionsmaschinen und
-            Ersatzteilen sind freibleibend und unverbindlich; Irrtum und Zwischenverkauf
-            vorbehalten.
+            Aktualität der bereitgestellten Inhalte. Technische Angaben zu Cyklop-Maschinen
+            beruhen auf Herstellerangaben, Änderungen vorbehalten. Preise nennen wir auf Anfrage.
+            Angebote zu Occasionsmaschinen und Ersatzteilen sind freibleibend und unverbindlich;
+            Irrtum und Zwischenverkauf vorbehalten.
           </p>
         </div>
 
@@ -65,6 +67,10 @@ export default function ImpressumPage() {
             Die auf dieser Website veröffentlichten Inhalte, Bilder und Texte unterliegen dem
             schweizerischen Urheberrecht. Jede Verwertung ausserhalb der Grenzen des
             Urheberrechts bedarf der schriftlichen Zustimmung der {site.name}.
+          </p>
+          <p className="mt-3 text-ink-soft">
+            Cyklop, Ampag und Marchetti sind Marken der Cyklop-Gruppe. Produktfotos der
+            Cyklop-Maschinen: © Cyklop. Weitere genannte Marken gehören ihren jeweiligen Inhabern.
           </p>
         </div>
       </div>

@@ -3,8 +3,9 @@ import { Archivo } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MobileActionBar } from "@/components/MobileActionBar";
-import { Assistant } from "@/components/Assistant";
-import { site } from "@/lib/site";
+import { AssistantLazy } from "@/components/AssistantLazy";
+import { allowIndexing, site } from "@/lib/site";
+import { ldJson } from "@/lib/jsonld";
 import "./globals.css";
 
 /**
@@ -23,12 +24,20 @@ const archivo = Archivo({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Bastech Betriebe AG | Maschinenservice und Handel für die Industrie",
-    template: "%s | Bastech Betriebe AG",
+    default: "Bastech Betriebe AG | Cyklop-Verpackungsmaschinen und Service in der Schweiz",
+    template: "%s | Bastech",
   },
   description:
-    "Service, Revisionen, Reparaturen, Ersatzteile und Occasionsmaschinen für die Schweizer Industrie: Produktions-, Verpackungs-, Förder- und Umreifungsanlagen. Bastech Betriebe AG, Mehlsecken LU.",
+    "Cyklop-Verpackungsmaschinen für die Schweiz: Umreifung, Palettenwickler, Kartonverschliesser, Klebebandspender. Geliefert, in Betrieb genommen und gewartet von Bastech.",
+  alternates: { canonical: "/" },
   keywords: [
+    "Cyklop Schweiz",
+    "Umreifungsmaschine",
+    "Palettenwickler",
+    "Kartonverschliesser",
+    "Kartonaufrichter",
+    "Klebebandspender",
+    "Verpackungsmaschinen",
     "Industrieservice",
     "Maschinenreparatur",
     "Verpackungstechnik",
@@ -36,7 +45,6 @@ export const metadata: Metadata = {
     "Maschinenservice",
     "Umreifungstechnik",
     "Produktionsanlagen",
-    "Banderoliermaschine",
     "Occasionsmaschinen",
     "Revision",
     "mechanische Reparaturen",
@@ -48,12 +56,15 @@ export const metadata: Metadata = {
     type: "website",
     locale: "de_CH",
     siteName: site.name,
-    title: "Bastech Betriebe AG | Maschinenservice und Handel für die Industrie",
+    title: "Bastech Betriebe AG | Cyklop-Verpackungsmaschinen und Service in der Schweiz",
     description:
-      "Service, Revisionen, Reparaturen und Occasionsmaschinen für die Schweizer Industrie. Schweizweit im Einsatz.",
-    images: [{ url: "/images/maschine-3.jpeg", width: 1200, height: 630 }],
+      "Umreifung, Palettenwickler, Kartonverschliesser und Klebebandspender von Cyklop. Geliefert, in Betrieb genommen und gewartet von Bastech.",
+    images: [{ url: "/og.png", width: 1200, height: 630 }],
   },
-  robots: { index: true, follow: true },
+  robots: allowIndexing ? { index: true, follow: true } : { index: false, follow: false },
+  referrer: "strict-origin-when-cross-origin",
+  // iOS soll Modell- und UID-Nummern nicht als Telefonnummern verlinken
+  formatDetection: { telephone: false },
 };
 
 const jsonLd = {
@@ -62,7 +73,7 @@ const jsonLd = {
   "@id": `${site.url}/#business`,
   name: site.name,
   description:
-    "Technische Dienstleistung und Handel für die Industrie: Service, Revisionen, mechanische Reparaturen, Ersatzteile und Occasionsmaschinen für Produktions-, Verpackungs- und Förderanlagen in der ganzen Schweiz.",
+    "Cyklop-Vertriebspartner Schweiz: Verkauf, Lieferung, Inbetriebnahme und Service von Umreifungsmaschinen, Palettenwicklern, Kartonverschliessern und Klebebandspendern. Dazu Service, Reparaturen und Ersatzteile für Produktions- und Verpackungsanlagen aller Fabrikate.",
   url: site.url,
   telephone: "+41793886768",
   email: site.email,
@@ -79,6 +90,9 @@ const jsonLd = {
   areaServed: { "@type": "Country", name: "Schweiz" },
   sameAs: [site.instagram],
   knowsAbout: [
+    "Cyklop Verpackungsmaschinen",
+    "Palettenwickler",
+    "Kartonverschliesser",
     "Maschinenrevision",
     "Umreifungstechnik",
     "Banderoliermaschinen",
@@ -95,13 +109,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={ldJson(jsonLd)}
         />
         <Header />
         <main className="pt-20">{children}</main>
         <Footer />
         <MobileActionBar />
-        <Assistant />
+        <AssistantLazy />
       </body>
     </html>
   );
