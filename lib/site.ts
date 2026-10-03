@@ -38,7 +38,7 @@ export const site = {
   founded: "2008",
   instagram: "https://www.instagram.com/bastechbetriebeag",
   // TODO Übergabe: Partnertitel erst nach schriftlicher Bestätigung von Cyklop
-  // erweitern (z.B. "exklusiv"); offizielles OK zum Online-Stellen abwarten.
+  // erweitern (z.B. "exklusiv").
   partner: {
     name: "Cyklop",
     title: "Cyklop-Vertriebspartner Schweiz",
@@ -49,7 +49,7 @@ export const site = {
 
 /**
  * Suchmaschinen sind gesperrt, solange nicht ausdrücklich freigegeben.
- * Freigabe erst mit dem offiziellen OK von Cyklop: `npm run build:live`.
+ * Freigabe nur für die Live-Domain: `npm run build:live`. Vorschauen bleiben gesperrt.
  */
 export const allowIndexing = process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true";
 

@@ -10,7 +10,7 @@ auf jedem Hosting (Hostpoint, Infomaniak, Webland, Cloudflare Pages, Netlify …
 npm install         # Abhängigkeiten installieren
 npm run dev         # Entwicklung: http://localhost:3000
 npm run build       # Statischer Export nach ./out (für Suchmaschinen gesperrt)
-npm run build:live  # Export für den Livegang, indexierbar (erst nach Cyklop-OK!)
+npm run build:live  # Export für den Livegang, indexierbar
 npm run deploy      # Vorschau auf GitHub Pages aktualisieren
 ```
 
@@ -56,9 +56,9 @@ offiziellen OK von Cyklop bei Google landen.
 
 ## Vor dem Livegang (offene Punkte)
 
-- [ ] **Offizielles OK von Cyklop** zum Online-Stellen des Sortiments abwarten
-      (Danilo, Sprachmemo 28.09.2026). Darin auch die **Bildrechte** für die
-      Produktfotos und das Logo bestätigen lassen (Quelle: shop.cyklop.com).
+- [x] **Offizielles OK von Cyklop** zum Online-Stellen des Sortiments liegt vor
+      (bestätigt am 04.10.2026). Bildrechte für Produktfotos und Logo
+      (Quelle: shop.cyklop.com) beim nächsten Kontakt mit Cyklop schriftlich festhalten.
 - [ ] **Partnertitel**: Aktuell „Cyklop-Vertriebspartner Schweiz“. Eine
       Exklusivität („einziger Partner“) erst nach schriftlicher Bestätigung
       ergänzen (`lib/site.ts`, `site.partner`).

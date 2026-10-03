@@ -48,7 +48,8 @@ Zielgruppe ist die **allgemeine Schweizer Industrie**. Die grafische Industrie i
 - Occasionspreise in CHF (Beträge aus alter EUR-Liste übernommen, vom Kunden zu bestätigen).
 - Kein Tracking, kein Cookie-Banner.
 - **Bestätigte Zusagen**, die die Website verbindlich machen darf: Rückmeldung unter 24 Stunden; schweizweit im Einsatz; bei Stillstand auch ausserhalb der Bürozeiten telefonisch erreichbar.
-- Offen: offizielles OK von Cyklop zum Online-Stellen inklusive Bildrechte (bis dahin nur noindex-Vorschau), Exklusivität (nicht behaupten), ob Verbrauchsmaterial und weitere Produkte dazukommen, Adress-Diskrepanz (Website Mehlsecken vs. Handelsregister Beim Kreuz 21, Langnau b. Reiden), Rollenbezeichnung von Danilo, Erreichbarkeitszeiten im Detail, weitere echte Referenzberichte.
+- Offizielles OK von Cyklop zum Online-Stellen liegt seit 04.10.2026 vor.
+- Offen: Bildrechte schriftlich festhalten, Exklusivität (nicht behaupten), ob Verbrauchsmaterial und weitere Produkte dazukommen, Adress-Diskrepanz (Website Mehlsecken vs. Handelsregister Beim Kreuz 21, Langnau b. Reiden), Rollenbezeichnung von Danilo, Erreichbarkeitszeiten im Detail, weitere echte Referenzberichte.
 
 ## Brand Commitments
 
@@ -62,7 +63,7 @@ Zielgruppe ist die **allgemeine Schweizer Industrie**. Die grafische Industrie i
 
 - Porträts: `public/images/team-inhaber.webp` (André Basler), `team-danilo.webp` (Danilo Falzarano), `team-elvis.webp` (Elvis Colangelo), Avatare `avatar-andre.webp`, `avatar-danilo.webp`.
 - Maschinenfotos aus dem eigenen Bestand: `public/images/maschine-*.webp`.
-- Cyklop-Produktfotos (freigestellt, von shop.cyklop.com) und Cyklop-Logos in `public/cyklop/`; Nutzungsrecht mit dem offiziellen OK bestätigen lassen.
+- Cyklop-Produktfotos (freigestellt, von shop.cyklop.com) und Cyklop-Logos in `public/cyklop/`; Online-Stellen von Cyklop freigegeben (04.10.2026), Bildrechte schriftlich festhalten.
 - Herstellerlogos in `public/logos/` (von Herstellern bzw. Wikimedia bezogen), nur noch Fabrikate ohne Konkurrenz zu Cyklop.
 - Ein echtes Testimonial: Patrick Näther, Leiter Technischer Support, Swissprinters AG, Zofingen, wörtlich von der bisherigen Website zitiert (Auszug mit […]).
 - Occasions- und Ersatzteilliste in `lib/machines.ts` (aus alter Produktliste).

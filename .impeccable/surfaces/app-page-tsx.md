@@ -24,4 +24,4 @@ FORM: WAIVER, kein Concept-Roll und kein Seed-Key, bewusst: (1) Fläche innerhal
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
 ## Unresolved
-Offizielles OK von Cyklop zum Online-Stellen (Vorschau noindex). Exklusivität unbestätigt. Verbrauchsmaterial noch nicht freigegeben. Bildrechte als Teil des offiziellen OK bestätigen.
+Offizielles OK von Cyklop liegt vor (04.10.2026). Exklusivität unbestätigt. Verbrauchsmaterial noch nicht freigegeben. Bildrechte schriftlich festhalten.
