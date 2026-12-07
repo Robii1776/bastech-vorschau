@@ -13,6 +13,7 @@ npm run build       # Statischer Export nach ./out (für Suchmaschinen gesperrt)
 npm run build:live  # Export für den Livegang, indexierbar
 npm run deploy      # Vorschau auf GitHub Pages aktualisieren
 npm run deploy:vercel  # Vorschau auf Vercel aktualisieren
+npm run deploy:live    # Live-Seite auf Cloudflare Pages (indexierbar)
 ```
 
 Nach jedem Build laufen automatisch `scripts/images.mjs` (kleinere
@@ -39,6 +40,20 @@ Jeder Build ist für Suchmaschinen gesperrt (`noindex` + `robots.txt`
 Disallow), bis bewusst freigegeben wird: Erst `npm run build:live` setzt
 `NEXT_PUBLIC_ALLOW_INDEXING=true`. So kann die Seite nicht versehentlich vor dem
 offiziellen OK von Cyklop bei Google landen.
+
+## Livegang (Cloudflare Pages)
+
+Die Live-Seite läuft auf Cloudflare Pages, Projekt `bastech-betriebe-ag`
+(Gratis-Plan, gewerbliche Nutzung erlaubt; Vercel Hobby erlaubt das nicht).
+`npm run deploy:live` baut die indexierbare Version und lädt `out/` hoch.
+`public/_headers` und `public/_redirects` liefern Sicherheits-Header und die
+Weiterleitung von `/produktliste/`; die `pages.dev`-Adresse bleibt für Google
+gesperrt.
+
+Einmalig nötig: Domain `bastechbetriebeag.ch` in Cloudflare hinzufügen,
+Nameserver beim Registrar (Swizzonic) auf Cloudflare umstellen, im
+Pages-Projekt unter „Custom domains“ `bastechbetriebeag.ch` und
+`www.bastechbetriebeag.ch` eintragen.
 
 ## Struktur
 

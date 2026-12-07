@@ -12,3 +12,7 @@
 
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Nur die echte Domain soll bei Google erscheinen, nicht die pages.dev-Adresse
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex

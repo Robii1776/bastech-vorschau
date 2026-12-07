@@ -10,7 +10,8 @@
     "start": "next start",
     "lint": "next lint",
     "deploy": "NEXT_PUBLIC_BASE_PATH=/bastech-vorschau next build && node scripts/images.mjs && node scripts/csp.mjs && touch out/.nojekyll && gh-pages -d out -t -m 'Deploy Vorschau'",
-    "deploy:vercel": "npx --yes vercel@latest deploy --prod --yes"
+    "deploy:vercel": "npx --yes vercel@latest deploy --prod --yes",
+    "deploy:live": "npm run build:live && rm -f out/.htaccess && npx --yes wrangler@4 pages deploy out --project-name=bastech-betriebe-ag --branch=main --commit-dirty=true"
   },
   "dependencies": {
     "motion": "^12.42.2",
