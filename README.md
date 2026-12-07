@@ -26,10 +26,10 @@ Der Inhalt von `./out` kann direkt auf jeden Webspace hochgeladen werden.
 **https://robii1776.github.io/bastech-vorschau/** (GitHub Pages)
 **https://bastech-vorschau.vercel.app/** (Vercel, mit Sicherheits-Headern)
 
-Vercel aktualisieren: `npm run deploy:vercel` (baut, kopiert `out/` samt
-`vercel.json` nach `.vercel-deploy/bastech-vorschau/` und lädt hoch). Beide
-Vorschauen sind für Google gesperrt (Meta-Tag, auf Vercel zusätzlich
-`X-Robots-Tag`).
+Vercel ist mit dem GitHub-Repo verbunden und baut bei jedem Push auf `main`
+automatisch neu (`vercel.json`: Build `npm run build`, Ausgabe `out/`).
+Von Hand geht es mit `npm run deploy:vercel`. Beide Vorschauen sind für Google
+gesperrt (Meta-Tag, auf Vercel zusätzlich `X-Robots-Tag`).
 
 Aktualisieren nach Änderungen: `npm run deploy` (baut und pusht auf den
 `gh-pages`-Branch, nach 1–2 Minuten ist die Vorschau aktuell).
